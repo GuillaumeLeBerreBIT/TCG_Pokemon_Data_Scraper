@@ -11,6 +11,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 from homelab.clock import FakeClock
+from homelab.db import migrate
 
 _LOCAL_HOSTS = {'127.0.0.1', 'localhost', '::1'}
 _real_connect = socket.socket.connect
@@ -87,6 +88,6 @@ def connect(db_schema):
 
 @pytest.fixture
 def db(connect):
-    # Task 2 adds migrate(conn) here.
     conn = connect()
+    migrate(conn)
     yield conn
