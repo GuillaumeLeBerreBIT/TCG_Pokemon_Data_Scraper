@@ -59,3 +59,32 @@ def test_budget_interrupted_catalog_sync_resumes_without_refetching(db, clock, t
     assert sorted(second.calls) == [3, 4]
     assert runs.run_detail(db, run_id).run.status == 'succeeded'
     assert db.execute("select count(*) as n from expansions").fetchone()['n'] == 4
+
+
+def test_reconcile_run_without_a_match_leaves_video_uncertain(db, clock, tmp_path):
+    from homelab.worker import run_reconcile
+
+    class EmptyListing:
+        def recent_uploads(self, since):
+            return []
+
+    source = runs.create_run(db, kind='set', subject_id=230, trigger='manual', dry_run=False)
+    runs.set_context(db, source, expansion_id=230, full_name='Mega Evolution', card_count=20)
+    video = db.execute(
+        "insert into videos (run_id, kind, subject_id, state, counts_toward_coverage) "
+        "values (%s, 'set', 230, 'uncertain', true) returning id", (source,)).fetchone()['id']
+    runs.finish_run(db, source, 'uncertain', error='youtube')
+
+    reconcile_run = runs.create_run(db, kind='reconcile', subject_id=None, trigger='manual',
+                                    dry_run=False)
+    runs.set_context(db, reconcile_run, video_id=video)
+    settings = Settings(database_url='', data_dir=tmp_path, dry_run=False, tcg_key='k',
+                        tcg_host='h', timezone='Europe/Brussels')
+    deps = PipelineDeps(conn=db, clock=clock, settings=settings, tcg=None,
+                        uploader=EmptyListing(), renderer=None, rng=random.Random(1))
+
+    run_reconcile(deps, runs.claim_next_run(db, clock))
+
+    assert runs.run_detail(db, reconcile_run).run.status == 'failed'
+    assert db.execute("select state from videos where id = %s", (video,)).fetchone()['state'] == 'uncertain'
+    assert runs.run_detail(db, source).run.status == 'uncertain'

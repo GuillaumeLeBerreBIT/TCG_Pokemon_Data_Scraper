@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Runs{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Runs</h2>
+  <form method="get" action="/runs" class="search">
+    <select name="status" aria-label="Status">
+      <option value="">any status</option>
+      {% for s in ['queued','running','waiting_budget','succeeded','failed','uncertain','skipped'] %}
+      <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select name="trigger" aria-label="Trigger">
+      <option value="">any trigger</option>
+      <option value="schedule" {% if trigger == 'schedule' %}selected{% endif %}>schedule</option>
+      <option value="manual" {% if trigger == 'manual' %}selected{% endif %}>manual</option>
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+  <table class="catalog">
+    <thead><tr><th>#</th><th>Kind</th><th>Status</th><th>Trigger</th><th>Attempt</th><th>Started</th></tr></thead>
+    <tbody>
+    {% for run in rows %}
+      <tr>
+        <td><a href="/runs/{{ run.id }}">{{ run.id }}</a></td>
+        <td>{{ run.kind }}</td>
+        <td><span class="chip chip-{{ run.status }}">{{ run.status }}</span>{% if run.dry_run %} <span class="muted">dry</span>{% endif %}</td>
+        <td>{{ run.trigger }}</td>
+        <td>{{ run.attempt }}</td>
+        <td class="muted">{{ run.started_at.strftime('%d %b %H:%M') if run.started_at else '—' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No runs match.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

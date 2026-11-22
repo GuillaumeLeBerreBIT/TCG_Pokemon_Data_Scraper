@@ -8,6 +8,8 @@ from typing import Optional
 
 from psycopg.types.json import Jsonb
 
+from homelab import redact
+
 ERROR_CLASSES = ('tcg_api', 'budget', 'render', 'drive', 'youtube', 'unknown')
 ACTIVE_STATUSES = ('running', 'waiting_budget')
 
@@ -102,10 +104,12 @@ def log(conn, run_id: int, level: str, message: str, stage: Optional[str] = None
     with conn.transaction():
         conn.execute(
             "insert into run_logs (run_id, stage, level, message) values (%s, %s, %s, %s)",
-            (run_id, stage, level, message))
+            (run_id, stage, level, redact.redact(message)))
 
 
 def finish_run(conn, run_id: int, status: str, error: Optional[str] = None) -> None:
+    if error is not None:
+        error = redact.redact(error)
     with conn.transaction():
         conn.execute(
             "update runs set status = %s, error = %s, finished_at = now(), waiting_until = null "

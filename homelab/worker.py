@@ -22,7 +22,8 @@ from homelab.pipeline import PipelineDeps, default_renderer, execute_run
 from homelab.retention import prune
 from homelab.scheduler import on_tick
 from homelab.tcg_client import DEFAULT_FIXTURES, RecordedTCGClient, make_client
-from homelab.youtube_service import NoopUploader, YouTubeUploader, mark_orphans_uncertain
+from homelab.youtube_service import (NoopUploader, YouTubeUploader, mark_orphans_uncertain,
+                                     reconcile_uncertain)
 
 TICK_SECONDS = 15
 log = logging.getLogger('homelab.worker')
@@ -42,6 +43,16 @@ def run_catalog_sync(deps: PipelineDeps, run: runs.Run) -> None:
             runs.finish_run(deps.conn, run.id, 'failed', error=f'catalog sync: {exc.cause}')
         return
     runs.finish_run(deps.conn, run.id, 'succeeded')
+
+
+def run_reconcile(deps: PipelineDeps, run: runs.Run) -> None:
+    """Look for the upload of an uncertain video. Never re-uploads."""
+    outcome = reconcile_uncertain(deps.conn, deps.uploader, deps.clock, run.context['video_id'])
+    if outcome == 'confirmed':
+        runs.finish_run(deps.conn, run.id, 'succeeded')
+    else:
+        runs.log(deps.conn, run.id, 'info', 'no matching upload found; the video stays uncertain')
+        runs.finish_run(deps.conn, run.id, 'failed', error='no matching upload found')
 
 
 def maybe_prune(conn, clock, data_dir) -> None:
@@ -113,6 +124,8 @@ def main(argv=None) -> int:
         try:
             if run.kind == 'catalog_sync':
                 run_catalog_sync(deps, run)
+            elif run.kind == 'reconcile':
+                run_reconcile(deps, run)
             elif not settings.dry_run and history_import.live_run_blockers(conn):
                 runs.finish_run(conn, run.id, 'skipped',
                                 error='history import has unresolved names; see the dashboard')

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Run {{ detail.run.id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Run {{ detail.run.id }} · {{ detail.run.kind }}</h2>
+  <p class="muted">
+    <span class="chip chip-{{ detail.run.status }}">{{ detail.run.status }}</span>
+    {{ detail.run.context.get('expansion_name', '') }}
+    · {{ detail.run.trigger }} · attempt {{ detail.run.attempt }}
+    {% if detail.run.dry_run %}· <strong>dry run</strong>{% endif %}
+  </p>
+  {% if detail.run.status == 'waiting_budget' and detail.run.waiting_until %}
+    <p>Waiting for the TCG budget. Resumes at {{ detail.run.waiting_until.strftime('%H:%M') }} UTC.</p>
+  {% endif %}
+  {% if detail.run.error %}<p class="error">{{ detail.run.error }}</p>{% endif %}
+  {% for line in guidance %}<p class="muted">{{ line }}</p>{% endfor %}
+  {% if video %}
+    <p>Video: <a href="{{ video.url }}" rel="noopener">{{ video.youtube_id or 'no id yet' }}</a>
+      <span class="chip">{{ video.state }}</span></p>
+  {% endif %}
+  <div class="actions">
+    {% if detail.run.status == 'failed' %}
+    <form method="post" action="/runs/{{ detail.run.id }}/retry"><button type="submit">Retry</button></form>
+    {% endif %}
+    {% if video and video.state == 'uncertain' %}
+    <form method="post" action="/runs/{{ detail.run.id }}/reconcile"><button type="submit">Reconcile upload</button></form>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Stages</h2>
+  <ol class="stages">
+    {% for stage in stages %}
+    <li class="stage stage-{{ stage.status }}">
+      {{ stage.name }}
+      {% if stage.seconds is not none %}<span class="muted">{{ stage.seconds }}s</span>{% endif %}
+      {% if stage.error_class %}<code>{{ stage.error_class }}</code>{% endif %}
+    </li>
+    {% else %}
+    <li class="muted">No stages yet.</li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Log</h2>
+  <pre class="log">{% for line in detail.logs %}<span class="log-{{ line.level }}">{{ line.ts.strftime('%H:%M:%S') }} {{ line.level }}{% if line.stage %} [{{ line.stage }}]{% endif %} {{ line.message }}</span>
+{% else %}no log lines{% endfor %}</pre>
+</section>
+{% endblock %}
