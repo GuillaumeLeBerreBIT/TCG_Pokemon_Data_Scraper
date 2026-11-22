@@ -12,11 +12,14 @@ from psycopg.types.json import Jsonb
 from homelab import runs, selector
 from homelab.catalog import last_complete_sync
 from homelab.pipeline import PipelineDeps
+from homelab.youtube_service import (STATS_BATCH, STATS_UNITS, YOUTUBE_DAILY_UNITS,
+                                     refresh_stats, youtube_units_today)
 
 TZ = 'Europe/Brussels'
 DEFAULT_SLOTS = [time(11), time(14), time(17), time(20), time(22)]
 MAX_ATTEMPTS = 3
 CATALOG_MAX_AGE = timedelta(days=30)
+STATS_HOUR = 6  # local hour after which the daily stats refresh may run
 UTC = timezone.utc
 
 
@@ -57,6 +60,7 @@ def on_tick(deps: PipelineDeps, last_checked: datetime, now: Optional[datetime] 
     now = now or deps.clock.now()
     if not deps.settings.dry_run:
         _maybe_enqueue_catalog_sync(deps)
+        _maybe_refresh_stats(deps, now)
     if due_slot(now, last_checked, get_slots(conn)) is None:
         return now
 
@@ -108,3 +112,27 @@ def _maybe_enqueue_catalog_sync(deps: PipelineDeps) -> None:
     if last is not None and deps.clock.now() - last < CATALOG_MAX_AGE:
         return
     runs.create_run(conn, kind='catalog_sync', subject_id=None, trigger='schedule', dry_run=False)
+
+
+def _maybe_refresh_stats(deps: PipelineDeps, now: datetime) -> None:
+    """Once per Brussels day after STATS_HOUR. Skipped (not failed) when the planned quota
+    would take the day past YOUTUBE_DAILY_UNITS; it is retried on the next tick."""
+    conn = deps.conn
+    local = now.astimezone(ZoneInfo(TZ))
+    if local.hour < STATS_HOUR:
+        return
+    today = local.date().isoformat()
+    last = conn.execute("select value from settings where key = 'stats_last_day'").fetchone()
+    if last is not None and last['value'] == today:
+        return
+    confirmed = conn.execute(
+        "select count(*) as n from videos where state = 'confirmed' and youtube_id is not null"
+    ).fetchone()['n']
+    planned = -(-confirmed // STATS_BATCH) * STATS_UNITS  # ceiling division, one unit per batch
+    if youtube_units_today(conn, deps.clock) + planned > YOUTUBE_DAILY_UNITS:
+        return  # over budget for today: try again on a later tick
+    refresh_stats(conn, deps.uploader, deps.clock)
+    with conn.transaction():
+        conn.execute(
+            "insert into settings (key, value) values ('stats_last_day', %s) "
+            "on conflict (key) do update set value = excluded.value", (Jsonb(today),))

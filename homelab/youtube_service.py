@@ -15,6 +15,9 @@ BRUSSELS = ZoneInfo('Europe/Brussels')
 RETENTION_DAYS = 7
 UPLOAD_UNITS = 1600   # videos.insert
 LIST_UNITS = 1        # channels.list, playlistItems.list
+STATS_UNITS = 1       # videos.list (statistics)
+STATS_BATCH = 50
+YOUTUBE_DAILY_UNITS = 10_000
 
 
 @dataclass(frozen=True)
@@ -22,6 +25,12 @@ class UploadedVideo:
     youtube_id: str
     title: str
     published_at: datetime
+
+
+@dataclass(frozen=True)
+class VideoStats:
+    views: int
+    likes: int
 
 
 class Uploader(Protocol):
@@ -33,6 +42,10 @@ class Uploader(Protocol):
         """Uploads on the channel published at or after `since` (list of UploadedVideo)."""
         ...
 
+    def video_stats(self, ids: list) -> dict:
+        """Statistics per YouTube id (dict of VideoStats), batched by the implementation."""
+        ...
+
 
 class NoopUploader:
     """Dry-run uploader. The pipeline must never call it outside live mode."""
@@ -42,6 +55,9 @@ class NoopUploader:
 
     def recent_uploads(self, since: datetime) -> list:
         raise AssertionError('YouTube listing attempted in dry-run')
+
+    def video_stats(self, ids: list) -> dict:
+        raise AssertionError('YouTube stats attempted in dry-run')
 
 
 def _record_call(conn, endpoint: str, units: int, run_id: Optional[int]) -> int:
@@ -84,11 +100,32 @@ class YouTubeUploader:
         finally:
             _complete_call(self._conn, call, None, ok)
 
+    def _service(self):
+        return self._factory().authenticate_youtube()
+
+    def video_stats(self, ids: list) -> dict:
+        stats = {}
+        for start in range(0, len(ids), STATS_BATCH):
+            batch = ids[start:start + STATS_BATCH]
+            call = _record_call(self._conn, 'videos.list', STATS_UNITS, self._run_id)
+            ok = False
+            try:
+                response = self._service().videos().list(
+                    part='statistics', id=','.join(batch)).execute()
+                ok = True
+            finally:
+                _complete_call(self._conn, call, None, ok)
+            for item in response.get('items', []):
+                figures = item.get('statistics', {})
+                stats[item['id']] = VideoStats(views=int(figures.get('viewCount', 0)),
+                                               likes=int(figures.get('likeCount', 0)))
+        return stats
+
     def recent_uploads(self, since: datetime) -> list:
         call = _record_call(self._conn, 'channels.list', LIST_UNITS, self._run_id)
         ok = False
         try:
-            youtube = self._factory().authenticate_youtube()
+            youtube = self._service()
             channels = youtube.channels().list(part='contentDetails', mine=True).execute()
             uploads_playlist = channels['items'][0]['contentDetails']['relatedPlaylists']['uploads']
             ok = True
@@ -161,3 +198,34 @@ def reconcile_uncertain(conn, uploader: Uploader, clock, video_id: int) -> str:
 
 def retention_date(clock) -> date:
     return clock.now().astimezone(BRUSSELS).date() + timedelta(days=RETENTION_DAYS)
+
+
+def refresh_stats(conn, uploader: Uploader, clock) -> int:
+    """Write one stats row per confirmed video per Brussels day. Idempotent within a day."""
+    rows = conn.execute(
+        "select id, youtube_id from videos where state = 'confirmed' and youtube_id is not null "
+        "order by id").fetchall()
+    if not rows:
+        return 0
+    stats = uploader.video_stats([r['youtube_id'] for r in rows])
+    today = clock.now().astimezone(BRUSSELS).date()
+    written = 0
+    with conn.transaction():
+        for row in rows:
+            figures = stats.get(row['youtube_id'])
+            if figures is None:
+                continue
+            written += conn.execute(
+                "insert into video_stats (video_id, fetched_on, views, likes) values (%s, %s, %s, %s) "
+                "on conflict (video_id, fetched_on) do nothing",
+                (row['id'], today, figures.views, figures.likes)).rowcount
+    return written
+
+
+def youtube_units_today(conn, clock) -> int:
+    """YouTube quota units spent since Brussels midnight."""
+    local_midnight = clock.now().astimezone(BRUSSELS).replace(hour=0, minute=0, second=0, microsecond=0)
+    row = conn.execute(
+        "select coalesce(sum(units), 0) as units from api_calls "
+        "where provider = 'youtube' and ts >= %s", (local_midnight,)).fetchone()
+    return int(row['units'])
