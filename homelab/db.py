@@ -14,17 +14,20 @@ def connect(url: str, schema: Optional[str] = None) -> psycopg.Connection:
 
 def migrate(conn: psycopg.Connection) -> list[str]:
     """Apply unapplied migrations in filename order. Returns the names applied."""
-    conn.execute(
-        'create table if not exists schema_migrations ('
-        ' name text primary key, applied_at timestamptz not null default now())'
-    )
-    done = {r['name'] for r in conn.execute('select name from schema_migrations').fetchall()}
+    # One outer transaction: it commits when the run succeeds, so other connections see
+    # the schema, and any failure rolls everything back.
     applied = []
-    for path in sorted(MIGRATIONS_DIR.glob('*.sql')):
-        if path.name in done:
-            continue
-        with conn.transaction():
-            conn.execute(path.read_text())
-            conn.execute('insert into schema_migrations (name) values (%s)', (path.name,))
-        applied.append(path.name)
+    with conn.transaction():
+        conn.execute(
+            'create table if not exists schema_migrations ('
+            ' name text primary key, applied_at timestamptz not null default now())'
+        )
+        done = {r['name'] for r in conn.execute('select name from schema_migrations').fetchall()}
+        for path in sorted(MIGRATIONS_DIR.glob('*.sql')):
+            if path.name in done:
+                continue
+            with conn.transaction():  # savepoint: each migration is still atomic on its own
+                conn.execute(path.read_text())
+                conn.execute('insert into schema_migrations (name) values (%s)', (path.name,))
+            applied.append(path.name)
     return applied
