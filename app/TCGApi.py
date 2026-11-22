@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from datetime import datetime
 import json
 import os 
-from app.pricing import positive_price, psa10_price
+from app.cards import build_cards_dict
 
 class TCGApi:
     
@@ -54,39 +54,13 @@ class TCGApi:
         response.raise_for_status()
         cards_list = response.json().get('data') or []
         os.makedirs(self.expansion_images_dir, exist_ok=True)
-        cards_dict = {}
-        for card in cards_list:
-            name = card.get('name_numbered')
-            image_url = card.get('image')
-            if not name or not image_url:
-                continue
-            prices = card.get('prices') or {}
-            tcg = prices.get('tcg_player') or {}
-            cm = prices.get('cardmarket') or {}
-            price = positive_price(tcg.get('market_price'))
-            source = tcg
-            if price is None:
-                price = positive_price(cm.get('lowest_near_mint'))
-                source = cm
 
-            image_url = image_url.replace('\\/', '/')
+        def fetch_image(image_url):
             image_response = requests.get(image_url)
             image_response.raise_for_status()
-            # Keep generated filenames inside the image directory.
-            filename = name.replace(' ', '_').replace('/', '_').replace('\\', '_')
-            image_path = os.path.join(self.expansion_images_dir, filename + '.png')
-            with open(image_path, 'wb') as image_file:
-                image_file.write(image_response.content)
-            cards_dict[name] = {
-                'imageUrl': image_url,
-                'marketPrice': price if price is not None else 0,
-                'currency': source.get('currency') or 'EUR',
-                'imgPath': image_path,
-                'psa10Price': psa10_price(card),
-            }
-            if len(cards_dict) >= 20:
-                break
-        return dict(sorted(cards_dict.items(), key=lambda item: item[1]['marketPrice']))
+            return image_response.content
+
+        return build_cards_dict(cards_list, self.expansion_images_dir, fetch_image)
 
     def get_expansion(self):
         """Retrieve a random expansion ID."""
