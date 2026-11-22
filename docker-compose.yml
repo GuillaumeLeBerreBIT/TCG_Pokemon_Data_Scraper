@@ -1,0 +1,55 @@
+# Homelab stack. Dry-run is the default: nothing reaches TCG, YouTube or Drive until
+# HOMELAB_DRY_RUN=0 is set in the env file. Secrets live outside the repo, in HOMELAB_ENV_FILE.
+name: tcg-homelab
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://tcg:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${HOMELAB_DB:-tcg}
+  HOMELAB_DATA_DIR: /data
+  HOMELAB_DRY_RUN: ${HOMELAB_DRY_RUN:-1}
+  HOMELAB_TIMEZONE: Europe/Brussels
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tcg
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${HOMELAB_DB:-tcg}
+    volumes:
+      - /srv/pokemon-tcg/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tcg -d ${HOMELAB_DB:-tcg}"]
+      interval: 10s
+      retries: 5
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: ${HOMELAB_ENV_FILE:-/srv/pokemon-tcg/homelab.env}
+    environment: *app-env
+    command: uvicorn homelab.web.app:create_app --factory --host 0.0.0.0 --port 8000
+    # Reached through Tailscale (tailscale serve), never directly from the LAN or internet.
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - /srv/pokemon-tcg:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)"]
+      interval: 30s
+      retries: 3
+
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: ${HOMELAB_ENV_FILE:-/srv/pokemon-tcg/homelab.env}
+    environment: *app-env
+    command: python -m homelab.worker
+    volumes:
+      - /srv/pokemon-tcg:/data
+    depends_on:
+      postgres:
+        condition: service_healthy

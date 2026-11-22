@@ -55,6 +55,14 @@ def run_reconcile(deps: PipelineDeps, run: runs.Run) -> None:
         runs.finish_run(deps.conn, run.id, 'failed', error='no matching upload found')
 
 
+def heartbeat(conn, clock) -> None:
+    with conn.transaction():
+        conn.execute(
+            "insert into settings (key, value) values ('worker_heartbeat', %s) "
+            "on conflict (key) do update set value = excluded.value",
+            (Jsonb(clock.now().isoformat()),))
+
+
 def maybe_prune(conn, clock, data_dir) -> None:
     """Retention once per Brussels day."""
     today = clock.now().astimezone(ZoneInfo('Europe/Brussels')).date().isoformat()
@@ -117,6 +125,7 @@ def main(argv=None) -> int:
     while not stop['requested']:
         last_checked = on_tick(deps, last_checked)
         maybe_prune(conn, clock, settings.data_dir)
+        heartbeat(conn, clock)
         run = runs.claim_next_run(conn, clock)
         if run is None:
             clock_time.sleep(TICK_SECONDS)

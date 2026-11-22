@@ -1,0 +1,15 @@
+.git
+.venv
+.superpowers
+.env
+.env.*
+db/
+token/
+auth/
+temp/
+video/
+music/
+images/
+__pycache__
+*.pyc
+.pytest_cache
