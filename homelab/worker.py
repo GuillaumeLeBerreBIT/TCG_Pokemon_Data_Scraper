@@ -9,7 +9,7 @@ import random
 import signal
 import time as clock_time
 
-from homelab import runs
+from homelab import history_import, runs
 from homelab.budget import BudgetExceeded, BudgetGate
 from homelab.catalog import SyncInterrupted, sync_catalog
 from homelab.clock import SystemClock
@@ -93,6 +93,9 @@ def main(argv=None) -> int:
         try:
             if run.kind == 'catalog_sync':
                 run_catalog_sync(deps, run)
+            elif not settings.dry_run and history_import.live_run_blockers(conn):
+                runs.finish_run(conn, run.id, 'skipped',
+                                error='history import has unresolved names; see the dashboard')
             else:
                 execute_run(deps, run)
         except Exception as exc:  # a bug must not kill the loop silently; record and continue
