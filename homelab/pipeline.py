@@ -16,7 +16,7 @@ from homelab import runs, selector
 from homelab.budget import BudgetExceeded
 from homelab.clock import Clock
 from homelab.config import Settings
-from homelab.youtube_service import Uploader
+from homelab.youtube_service import Uploader, retention_date
 
 MIN_CARDS = 15
 
@@ -74,6 +74,9 @@ def default_renderer(settings: Settings) -> Callable[[RenderInput], RenderOutput
 
 
 def execute_run(deps: PipelineDeps, run: runs.Run) -> None:
+    run = _reload(deps, run)  # act on stored state, never on a stale copy from claim time
+    if run.status != 'running':
+        return  # finished, waiting or uncertain runs are not resumed here
     if run.kind != 'set':
         runs.finish_run(deps.conn, run.id, 'failed', error=f'unsupported kind {run.kind}')
         return
@@ -83,8 +86,9 @@ def execute_run(deps: PipelineDeps, run: runs.Run) -> None:
     if 'cards' not in run.context and not _fetch(deps, run):
         return
     run = _reload(deps, run)
-    if 'video_path' not in run.context:
-        _render(deps, run)
+    if 'video_path' not in run.context and not _render(deps, run):
+        return
+    _publish(deps, _reload(deps, run))
 
 
 def _reload(deps: PipelineDeps, run: runs.Run) -> runs.Run:
@@ -95,7 +99,8 @@ def _pick(deps: PipelineDeps, run: runs.Run) -> bool:
     conn = deps.conn
     stage = runs.start_stage(conn, run.id, 'pick')
     if run.subject_id is not None:
-        expansion_id, queue_entry_id = run.subject_id, None
+        expansion_id = run.subject_id
+        queue_entry_id = _open_entry_for(conn, expansion_id)
     else:
         entry = selector.pick_next(conn, deps.clock, deps.rng)
         if entry is None:
@@ -211,3 +216,77 @@ def _fail_stage(conn, run: runs.Run, stage: int, error_class: str, exc: Exceptio
     runs.log(conn, run.id, 'error', f'{error_class}: {exc}')
     runs.finish_run(conn, run.id, 'failed', error=f'{error_class}: {exc}')
     return False
+
+
+def _open_entry_for(conn, subject_id: int) -> Optional[int]:
+    """A manual run counts toward coverage only when the set is still queued in the open cycle.
+    Such an entry is held for this run."""
+    row = conn.execute(
+        "select q.id from queue_entries q join cycles c on c.id = q.cycle_id "
+        "where c.closed_at is null and q.subject_id = %s and q.state = 'queued' "
+        "order by q.position limit 1", (subject_id,)).fetchone()
+    if row is None:
+        return None
+    with conn.transaction():
+        conn.execute("update queue_entries set state = 'held' where id = %s", (row['id'],))
+    return row['id']
+
+
+def _publish(deps: PipelineDeps, run: runs.Run) -> None:
+    """Upload and confirm. The video row is committed as 'uploading' before the upload starts,
+    so a crash leaves a visible marker instead of an invisible duplicate risk."""
+    conn = deps.conn
+    ctx = run.context
+    entry_id = ctx.get('queue_entry_id')
+
+    if run.dry_run:
+        stage = runs.start_stage(conn, run.id, 'upload')
+        runs.finish_stage(conn, stage, 'skipped')
+        runs.log(conn, run.id, 'info', 'dry run: upload skipped', stage='upload')
+        if entry_id is not None:
+            selector.release(conn, entry_id, to_top=False)
+        runs.finish_run(conn, run.id, 'succeeded')
+        return
+
+    existing = conn.execute("select id, state from videos where run_id = %s", (run.id,)).fetchone()
+    if existing is not None:
+        # Never upload twice for one run. A confirmed video means the run is done.
+        if existing['state'] == 'confirmed':
+            runs.finish_run(conn, run.id, 'succeeded')
+        else:
+            runs.finish_run(conn, run.id, 'uncertain',
+                            error='upload state unknown; reconcile before retrying')
+        return
+
+    counts = entry_id is not None
+    with conn.transaction():
+        video_id = conn.execute(
+            "insert into videos (run_id, kind, subject_id, state, file_path, "
+            "counts_toward_coverage) values (%s, 'set', %s, 'uploading', %s, %s) returning id",
+            (run.id, ctx['expansion_id'], ctx['video_path'], counts)).fetchone()['id']
+    runs.set_context(conn, run.id, counts_toward_coverage=counts)
+
+    stage = runs.start_stage(conn, run.id, 'upload')
+    try:
+        youtube_id = deps.uploader.upload(video_path=ctx['video_path'], full_name=ctx['full_name'],
+                                          song_name=ctx['song_name'], card_count=ctx['card_count'])
+    except Exception as exc:
+        with conn.transaction():
+            conn.execute("update videos set state = 'uncertain' where id = %s", (video_id,))
+        runs.finish_stage(conn, stage, 'failed', 'youtube')
+        runs.log(conn, run.id, 'error', f'upload failed: {exc}', stage='upload')
+        runs.finish_run(conn, run.id, 'uncertain', error=f'youtube: {exc}')
+        return
+    runs.finish_stage(conn, stage, 'succeeded')
+
+    stage = runs.start_stage(conn, run.id, 'confirm')
+    with conn.transaction():
+        conn.execute(
+            "update videos set state = 'confirmed', youtube_id = %s, url = %s, published_at = %s, "
+            "delete_after = %s where id = %s",
+            (youtube_id, f'https://youtu.be/{youtube_id}', deps.clock.now(),
+             retention_date(deps.clock), video_id))
+    if entry_id is not None:
+        selector.mark_published(conn, entry_id)
+    runs.finish_stage(conn, stage, 'succeeded')
+    runs.finish_run(conn, run.id, 'succeeded')

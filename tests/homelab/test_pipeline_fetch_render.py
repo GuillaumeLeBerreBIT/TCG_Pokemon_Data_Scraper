@@ -91,7 +91,7 @@ def test_too_few_cards_moves_on_to_next_set_and_skips_first(db, clock, tmp_path)
     skipped = db.execute(
         "select count(*) as n from queue_entries where state = 'skipped'").fetchone()['n']
     assert skipped == 1
-    assert runs.run_detail(db, run_id).run.status == 'running'  # render succeeded; upload is Task 10
+    assert runs.run_detail(db, run_id).run.status == 'succeeded'  # dry run: upload stage skipped
 
 
 def test_budget_exhaustion_waits_instead_of_failing(db, connect, clock, tmp_path):
