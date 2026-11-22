@@ -8,8 +8,11 @@ MIGRATIONS_DIR = Path(__file__).parent / 'migrations'
 
 
 def connect(url: str, schema: Optional[str] = None) -> psycopg.Connection:
+    """Autocommit connection. Each statement commits by itself; `with conn.transaction()`
+    marks a unit of work. Without autocommit, a plain read would open a transaction that
+    later `transaction()` blocks silently join and never commit."""
     options = f'-c search_path={schema}' if schema else None
-    return psycopg.connect(url, row_factory=dict_row, options=options)
+    return psycopg.connect(url, row_factory=dict_row, options=options, autocommit=True)
 
 
 def migrate(conn: psycopg.Connection) -> list[str]:

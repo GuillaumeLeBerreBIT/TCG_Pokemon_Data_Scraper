@@ -46,7 +46,8 @@ class BudgetGate:
         now = self._clock.now()
         day_ago = now - timedelta(hours=24)
         minute_ago = now - timedelta(seconds=60)
-        with self._connect() as conn:
+        with self._connect() as conn, conn.transaction():
+            # The lock lives until this transaction ends, so the count and the insert are atomic.
             conn.execute('select pg_advisory_xact_lock(%s)', (_BUDGET_LOCK_KEY,))
             day_rows = conn.execute(
                 "select ts from api_calls where provider = 'tcg' and ts > %s order by ts",

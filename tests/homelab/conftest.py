@@ -75,7 +75,7 @@ def connect(db_schema):
     def _connect():
         conn = psycopg.connect(
             url, row_factory=dict_row,
-            options=f'-c search_path={schema}',
+            options=f'-c search_path={schema}', autocommit=True,
         )
         opened.append(conn)
         return conn

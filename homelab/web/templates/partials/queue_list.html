@@ -1,0 +1,15 @@
+<ol class="queue" id="up-next">
+  {% for row in up_next %}
+  <li>
+    <span class="muted">#{{ row.position }}</span>
+    {{ row.name or ('set ' ~ row.subject_id) }}
+    <span class="chip">{{ row.state }}</span>
+    {% if row.state == 'queued' %}
+    <button hx-post="/queue/{{ row.id }}/move-top" hx-target="#up-next" hx-swap="outerHTML">Move to top</button>
+    <button hx-post="/queue/{{ row.id }}/skip" hx-target="#up-next" hx-swap="outerHTML">Skip</button>
+    {% endif %}
+  </li>
+  {% else %}
+  <li class="muted">The queue is empty. The next run will start a new cycle.</li>
+  {% endfor %}
+</ol>
