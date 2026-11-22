@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Coverage by month</h2>
+  <div class="grid-2">
+    <div>
+      <p class="muted">Imported from the old repo</p>
+      <ul class="list">
+        {% for row in history %}<li><code>{{ row.month[:7] }}</code> {{ row.total }} sets</li>{% else %}<li class="muted">No history imported.</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <p class="muted">Published here (confirmed uploads)</p>
+      <ul class="list">
+        {% for row in live %}<li><code>{{ row.month }}</code> {{ row.n }} videos</li>{% else %}<li class="muted">No confirmed uploads yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Videos</h2>
+  <table class="catalog">
+    <thead><tr><th>Set</th><th>Published</th><th>Views</th><th>Change</th><th>Likes</th><th></th></tr></thead>
+    <tbody>
+    {% for v in videos %}
+      <tr>
+        <td>{{ v.set_name or 'unknown set' }}</td>
+        <td class="muted">{{ v.published_at.strftime('%d %b %Y') }}</td>
+        <td>{{ v.views if v.views is not none else '—' }}</td>
+        <td>{% if v.delta is not none %}{{ '+' if v.delta >= 0 else '' }}{{ v.delta }}{% else %}—{% endif %}</td>
+        <td>{{ v.likes if v.likes is not none else '—' }}</td>
+        <td><a href="{{ v.url }}" rel="noopener">{{ v.youtube_id }}</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No confirmed uploads yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

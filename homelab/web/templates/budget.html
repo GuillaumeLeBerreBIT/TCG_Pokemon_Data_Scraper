@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Budget{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <section class="card">
+    <h2>TCG API, rolling 24 hours</h2>
+    <p class="big mono">{{ usage.last_24h }}/{{ usage.daily_limit }}</p>
+    <p class="muted">Warning at {{ 70 }}. {{ usage.last_minute }} call(s) in the last minute (limit 20).</p>
+    {% if usage.window_resets_at %}<p class="muted">Oldest counted call leaves the window at {{ usage.window_resets_at.strftime('%H:%M') }} UTC.</p>{% endif %}
+    <p class="muted">Used today (Brussels): {{ usage.today }} · this month: {{ usage.month }}</p>
+    <p class="muted">Account-wide usage isn't available from the API. See the RapidAPI dashboard for that.</p>
+  </section>
+  <section class="card">
+    <h2>YouTube quota today</h2>
+    <p class="big mono">{{ youtube_units }}/{{ youtube_limit }}</p>
+    <p class="muted">Counts uploads, listings and stats calls made by the app, in quota units.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Publishing slots (Brussels time)</h2>
+  <form method="post" action="/settings/slots" class="search">
+    <input type="text" name="slots" value="{{ slots_text }}" aria-label="Slots, HH:MM comma separated">
+    <button type="submit">Save slots</button>
+  </form>
+  <p class="muted">Between 1 and 12 slots, as HH:MM, comma separated.</p>
+</section>
+
+<section class="card">
+  <h2>Recent TCG and YouTube calls</h2>
+  <table class="catalog">
+    <thead><tr><th>When</th><th>Provider</th><th>Endpoint</th><th>Status</th><th>Units</th><th>Run</th></tr></thead>
+    <tbody>
+    {% for c in calls %}
+      <tr>
+        <td class="muted">{{ c.ts.strftime('%d %b %H:%M') }}</td>
+        <td>{{ c.provider }}</td>
+        <td><code>{{ c.endpoint }}</code></td>
+        <td>{% if c.ok is none %}pending{% elif c.ok %}{{ c.status_code or 'ok' }}{% else %}<span class="chip chip-failed">{{ c.status_code or 'error' }}</span>{% endif %}</td>
+        <td>{{ c.units }}</td>
+        <td>{% if c.run_id %}<a href="/runs/{{ c.run_id }}">{{ c.run_id }}</a>{% else %}—{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No calls yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
