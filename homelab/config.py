@@ -21,5 +21,5 @@ def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
         dry_run=env.get('HOMELAB_DRY_RUN', '1') != '0',
         tcg_key=env.get('TCG_BEARER') or None,
         tcg_host=env.get('TCG_HOST') or None,
-        timezone=env.get('HOMELAB_TIMEZONE', 'Europe/Paris'),
+        timezone=env.get('HOMELAB_TIMEZONE', 'Europe/Brussels'),
     )
