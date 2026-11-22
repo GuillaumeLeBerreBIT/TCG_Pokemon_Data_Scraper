@@ -74,3 +74,6 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Subagent-driven workflow scratch (ledgers, briefs, reports)
+.superpowers/
