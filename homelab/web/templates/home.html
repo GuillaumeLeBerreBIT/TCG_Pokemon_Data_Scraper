@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="card attention" aria-labelledby="attention-title">
+  <h2 id="attention-title">Needs attention</h2>
+  {% if attention %}
+    <ul class="list">
+      {% for item in attention %}
+      <li class="sev-{{ item.kind }}">
+        <span class="chip chip-{{ item.kind }}">{{ item.kind }}</span>
+        {% if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+        <span class="muted">{{ item.detail }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Nothing needs attention.</p>
+  {% endif %}
+</section>
+
+<section class="stats" aria-label="Summary">
+  <div class="card stat"><span class="muted">Last upload</span>
+    <strong>{{ last_upload.strftime('%d %b %H:%M') if last_upload else 'none yet' }}</strong></div>
+  <div class="card stat"><span class="muted">Next slot</span>
+    <strong>{{ next_slot.strftime('%H:%M') }} Brussels</strong></div>
+  <div class="card stat"><span class="muted">Sets published this month</span>
+    <strong>{{ published_month }}</strong></div>
+  <div class="card stat"><span class="muted">Days of queue left</span>
+    <strong>{{ days_left }}</strong></div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Latest run</h2>
+    {% if detail %}
+      <p class="muted">{{ detail.run.context.get('expansion_name', 'run ' ~ detail.run.id) }} · {{ detail.run.status }}{% if detail.run.dry_run %} · dry run{% endif %}</p>
+      <ol class="stages">
+        {% for stage in detail.stages %}
+        <li class="stage stage-{{ stage.status }}">{{ stage.name }}{% if stage.error_class %} <code>{{ stage.error_class }}</code>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      <pre class="log">{% for line in detail.logs[-6:] %}{{ line.ts.strftime('%H:%M:%S') }} {{ line.level }} {{ line.message }}
+{% endfor %}</pre>
+    {% else %}
+      <p class="muted">No runs yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>TCG budget</h2>
+    <div class="ring" style="--pct: {{ (used * 100 // limit) if limit else 0 }}">
+      <span>{{ used }}/{{ limit }}</span>
+    </div>
+    <p class="muted">Rolling 24 hours. Counts every TCG call, including failed ones.</p>
+  </section>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Up next</h2>
+    {% if upcoming %}
+      <ol class="queue">
+        {% for row in upcoming %}
+        <li><span class="muted">#{{ row.position }}</span> {{ row.name or ('set ' ~ row.subject_id) }} <span class="chip">{{ row.state }}</span></li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="muted">The queue is empty. The next run will start a new cycle.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Coverage this month</h2>
+    <div class="heatmap" role="img" aria-label="Videos published per day this month">
+      {% for day, count in heatmap %}
+      <span class="cell {% if count %}on{% endif %}{% if day == today %} today{% endif %}" title="{{ day.isoformat() }}: {{ count }}">{{ day.day }}</span>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Recent videos</h2>
+  {% if recent_videos %}
+    <ul class="videos">
+      {% for video in recent_videos %}
+      <li>
+        <a href="{{ video.url }}" rel="noopener">{{ video.youtube_id }}</a>
+        <span class="muted">{{ video.published_at.strftime('%d %b') }} · {{ video.views or 0 }} views · {{ video.likes or 0 }} likes</span>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No confirmed uploads yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
