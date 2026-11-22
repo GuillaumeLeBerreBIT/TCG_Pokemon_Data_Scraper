@@ -77,3 +77,5 @@ logs/
 
 # Subagent-driven workflow scratch (ledgers, briefs, reports)
 .superpowers/
+!tests/fixtures/tcg_api/images/
+!tests/fixtures/tcg_api/images/*.png

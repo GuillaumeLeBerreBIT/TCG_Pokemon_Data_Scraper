@@ -1,0 +1,3300 @@
+{
+  "data": [
+    {
+      "id": 3852,
+      "name": "Giratina VSTAR",
+      "name_numbered": "Giratina VSTAR GG69",
+      "slug": "giratina-vstar",
+      "card_code_number": "CRZ GG69",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG69",
+      "hp": 280,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG69",
+      "cardmarket_id": 691949,
+      "tcgplayer_id": 478100,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 258.95,
+          "lowest_near_mint_EU_only": 258.95,
+          "lowest_near_mint_DE": 260,
+          "lowest_near_mint_DE_EU_only": 260,
+          "lowest_near_mint_FR": 230,
+          "lowest_near_mint_FR_EU_only": 230,
+          "lowest_near_mint_ES": 225,
+          "lowest_near_mint_ES_EU_only": 225,
+          "lowest_near_mint_IT": 244.99,
+          "lowest_near_mint_IT_EU_only": 244.99,
+          "30d_average": 295.21,
+          "7d_average": 273.95,
+          "available_items": 362,
+          "graded": {
+            "psa": {
+              "psa10": 325,
+              "psa9": 290,
+              "psa8": 397
+            },
+            "cgc": {
+              "cgc10": 449
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 224.22,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 336,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 307.75,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 895.9,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 208.18,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 401.43,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 220.04,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 223.76,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 298.06,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 622.8,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 279.29,
+                "sample_size": 1
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 329.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 636.75,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 194.31
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 434,
+        "name": "AKIRA EGAWA",
+        "slug": "akira-egawa"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3871/giratina-vstar-crz-gg69-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/giratina-vstar-gg69",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3852",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3852"
+      }
+    },
+    {
+      "id": 3827,
+      "name": "Mewtwo VSTAR",
+      "name_numbered": "Mewtwo VSTAR GG44",
+      "slug": "mewtwo-vstar",
+      "card_code_number": "CRZ GG44",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG44",
+      "hp": 280,
+      "rarity": "Rare Holo VSTAR",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG44",
+      "cardmarket_id": 691924,
+      "tcgplayer_id": 477057,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 198,
+          "lowest_near_mint_EU_only": 198,
+          "lowest_near_mint_DE": 189.99,
+          "lowest_near_mint_DE_EU_only": 189.99,
+          "lowest_near_mint_FR": 224,
+          "lowest_near_mint_FR_EU_only": 224,
+          "lowest_near_mint_ES": 214.95,
+          "lowest_near_mint_ES_EU_only": 214.95,
+          "lowest_near_mint_IT": 165,
+          "lowest_near_mint_IT_EU_only": 165,
+          "30d_average": 205.33,
+          "7d_average": 208.95,
+          "available_items": 419,
+          "graded": {
+            "psa": {
+              "psa10": 324,
+              "psa9": 215
+            },
+            "bgs": {
+              "bgs10": 300
+            },
+            "cgc": {
+              "cgc10": 298,
+              "cgc9": 259
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 204,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 299.99,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 243.09,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 1069.61,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 224.24,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 275.58,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 181.87,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 217.79,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 419.29,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "9": {
+                "median_price": 139.39,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 450,
+                "sample_size": 2
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 289.92,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 396.33,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 207.6
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 373,
+        "name": "GOSSAN",
+        "slug": "gossan"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3846/mewtwo-vstar-crz-gg44-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/mewtwo-vstar-gg44",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3827",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3827"
+      }
+    },
+    {
+      "id": 3783,
+      "name": "Pikachu",
+      "name_numbered": "Pikachu 160",
+      "slug": "pikachu",
+      "card_code_number": "CRZ 160",
+      "type": "singles",
+      "lang": "en",
+      "card_number": 160,
+      "hp": 70,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "Basic",
+      "tcgid": "swsh12pt5-160",
+      "cardmarket_id": 691879,
+      "tcgplayer_id": 478103,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 37,
+          "lowest_near_mint_EU_only": 37,
+          "lowest_near_mint_DE": 32,
+          "lowest_near_mint_DE_EU_only": 32,
+          "lowest_near_mint_FR": 53.5,
+          "lowest_near_mint_FR_EU_only": 53.5,
+          "lowest_near_mint_ES": 33,
+          "lowest_near_mint_ES_EU_only": 33,
+          "lowest_near_mint_IT": 28.5,
+          "lowest_near_mint_IT_EU_only": 28.5,
+          "30d_average": 46.09,
+          "7d_average": 38.49,
+          "available_items": 915,
+          "graded": {
+            "psa": {
+              "psa10": 225,
+              "psa9": 90,
+              "psa8": 60
+            },
+            "bgs": {
+              "bgs9": 88,
+              "bgs8": 74
+            },
+            "cgc": {
+              "cgc10": 159,
+              "cgc9": 80,
+              "cgc8": 105
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "7": {
+                "median_price": 41.92,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 35.95,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 52.7,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 122,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 52.86,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 398.45,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "8": {
+                "median_price": 45.99,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 45.41,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 86.72,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 34.19,
+                "sample_size": 5
+              },
+              "8": {
+                "median_price": 44.95,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 58.4,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 180.2,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 121.88,
+                "sample_size": 4
+              }
+            },
+            "tag": {
+              "8": {
+                "median_price": 39.71,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 56.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 242.97,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 29.47
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 522,
+        "name": "You Iribi",
+        "slug": "you-iribi"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3802/pikachu-crz-160-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/pikachu-160",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3783",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3783"
+      }
+    },
+    {
+      "id": 3825,
+      "name": "Zeraora VMAX",
+      "name_numbered": "Zeraora VMAX GG42",
+      "slug": "zeraora-vmax",
+      "card_code_number": "CRZ GG42",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG42",
+      "hp": 320,
+      "rarity": "Rare Holo VMAX",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VMAX",
+      "tcgid": "swsh12pt5gg-GG42",
+      "cardmarket_id": 691922,
+      "tcgplayer_id": 477062,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 27,
+          "lowest_near_mint_EU_only": 27,
+          "lowest_near_mint_DE": 25,
+          "lowest_near_mint_DE_EU_only": 25,
+          "lowest_near_mint_FR": 54.99,
+          "lowest_near_mint_FR_EU_only": 54.99,
+          "lowest_near_mint_ES": 19.99,
+          "lowest_near_mint_ES_EU_only": 19.99,
+          "lowest_near_mint_IT": 15.99,
+          "lowest_near_mint_IT_EU_only": 15.99,
+          "30d_average": 37.1,
+          "7d_average": 33.24,
+          "available_items": 291,
+          "graded": {
+            "psa": {
+              "psa10": 120
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "8": {
+                "median_price": 26.67,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 26.42,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 59.45,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "10": {
+                "median_price": 147.82,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 18.47,
+                "sample_size": 4
+              },
+              "10": {
+                "median_price": 50.23,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 13.34,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 22.43,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 81.12,
+                "sample_size": 5
+              }
+            },
+            "tag": {
+              "10": {
+                "median_price": 86.37,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 16.02
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 529,
+        "name": "aoki",
+        "slug": "aoki"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3844/zeraora-vmax-crz-gg42-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/zeraora-vmax-gg42",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3825",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3825"
+      }
+    },
+    {
+      "id": 7852,
+      "name": "Giratina VSTAR",
+      "name_numbered": "Giratina VSTAR GG69-v4",
+      "slug": "giratina-vstar",
+      "card_code_number": "CRZ GG69",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG69",
+      "hp": 280,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG69-v4",
+      "cardmarket_id": 691949,
+      "tcgplayer_id": 478100,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 258.95,
+          "lowest_near_mint_EU_only": 258.95,
+          "lowest_near_mint_DE": 260,
+          "lowest_near_mint_DE_EU_only": 260,
+          "lowest_near_mint_FR": 230,
+          "lowest_near_mint_FR_EU_only": 230,
+          "lowest_near_mint_ES": 225,
+          "lowest_near_mint_ES_EU_only": 225,
+          "lowest_near_mint_IT": 244.99,
+          "lowest_near_mint_IT_EU_only": 244.99,
+          "30d_average": 295.21,
+          "7d_average": 273.95,
+          "available_items": 362,
+          "graded": {
+            "psa": {
+              "psa10": 325,
+              "psa9": 290,
+              "psa8": 397
+            },
+            "cgc": {
+              "cgc10": 449
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 224.22,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 336,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 307.75,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 895.9,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 208.18,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 401.43,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 220.04,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 223.76,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 298.06,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 622.8,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 279.29,
+                "sample_size": 1
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 329.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 636.75,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 199.79
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 434,
+        "name": "AKIRA EGAWA",
+        "slug": "akira-egawa"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3871/giratina-vstar-crz-gg69-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/giratina-vstar-gg69",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3852",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3852"
+      }
+    },
+    {
+      "id": 8827,
+      "name": "Mewtwo VSTAR",
+      "name_numbered": "Mewtwo VSTAR GG44-v5",
+      "slug": "mewtwo-vstar",
+      "card_code_number": "CRZ GG44",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG44",
+      "hp": 280,
+      "rarity": "Rare Holo VSTAR",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG44-v5",
+      "cardmarket_id": 691924,
+      "tcgplayer_id": 477057,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 198,
+          "lowest_near_mint_EU_only": 198,
+          "lowest_near_mint_DE": 189.99,
+          "lowest_near_mint_DE_EU_only": 189.99,
+          "lowest_near_mint_FR": 224,
+          "lowest_near_mint_FR_EU_only": 224,
+          "lowest_near_mint_ES": 214.95,
+          "lowest_near_mint_ES_EU_only": 214.95,
+          "lowest_near_mint_IT": 165,
+          "lowest_near_mint_IT_EU_only": 165,
+          "30d_average": 205.33,
+          "7d_average": 208.95,
+          "available_items": 419,
+          "graded": {
+            "psa": {
+              "psa10": 324,
+              "psa9": 215
+            },
+            "bgs": {
+              "bgs10": 300
+            },
+            "cgc": {
+              "cgc10": 298,
+              "cgc9": 259
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 204,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 299.99,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 243.09,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 1069.61,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 224.24,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 275.58,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 181.87,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 217.79,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 419.29,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "9": {
+                "median_price": 139.39,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 450,
+                "sample_size": 2
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 289.92,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 396.33,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 214.45
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 373,
+        "name": "GOSSAN",
+        "slug": "gossan"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3846/mewtwo-vstar-crz-gg44-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/mewtwo-vstar-gg44",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3827",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3827"
+      }
+    },
+    {
+      "id": 9783,
+      "name": "Pikachu",
+      "name_numbered": "Pikachu 160-v6",
+      "slug": "pikachu",
+      "card_code_number": "CRZ 160",
+      "type": "singles",
+      "lang": "en",
+      "card_number": 160,
+      "hp": 70,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "Basic",
+      "tcgid": "swsh12pt5-160-v6",
+      "cardmarket_id": 691879,
+      "tcgplayer_id": 478103,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 37,
+          "lowest_near_mint_EU_only": 37,
+          "lowest_near_mint_DE": 32,
+          "lowest_near_mint_DE_EU_only": 32,
+          "lowest_near_mint_FR": 53.5,
+          "lowest_near_mint_FR_EU_only": 53.5,
+          "lowest_near_mint_ES": 33,
+          "lowest_near_mint_ES_EU_only": 33,
+          "lowest_near_mint_IT": 28.5,
+          "lowest_near_mint_IT_EU_only": 28.5,
+          "30d_average": 46.09,
+          "7d_average": 38.49,
+          "available_items": 915,
+          "graded": {
+            "psa": {
+              "psa10": 225,
+              "psa9": 90,
+              "psa8": 60
+            },
+            "bgs": {
+              "bgs9": 88,
+              "bgs8": 74
+            },
+            "cgc": {
+              "cgc10": 159,
+              "cgc9": 80,
+              "cgc8": 105
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "7": {
+                "median_price": 41.92,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 35.95,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 52.7,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 122,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 52.86,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 398.45,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "8": {
+                "median_price": 45.99,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 45.41,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 86.72,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 34.19,
+                "sample_size": 5
+              },
+              "8": {
+                "median_price": 44.95,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 58.4,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 180.2,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 121.88,
+                "sample_size": 4
+              }
+            },
+            "tag": {
+              "8": {
+                "median_price": 39.71,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 56.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 242.97,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 37.69
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 522,
+        "name": "You Iribi",
+        "slug": "you-iribi"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3802/pikachu-crz-160-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/pikachu-160",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3783",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3783"
+      }
+    },
+    {
+      "id": 10825,
+      "name": "Zeraora VMAX",
+      "name_numbered": "Zeraora VMAX GG42-v7",
+      "slug": "zeraora-vmax",
+      "card_code_number": "CRZ GG42",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG42",
+      "hp": 320,
+      "rarity": "Rare Holo VMAX",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VMAX",
+      "tcgid": "swsh12pt5gg-GG42-v7",
+      "cardmarket_id": 691922,
+      "tcgplayer_id": 477062,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 27,
+          "lowest_near_mint_EU_only": 27,
+          "lowest_near_mint_DE": 25,
+          "lowest_near_mint_DE_EU_only": 25,
+          "lowest_near_mint_FR": 54.99,
+          "lowest_near_mint_FR_EU_only": 54.99,
+          "lowest_near_mint_ES": 19.99,
+          "lowest_near_mint_ES_EU_only": 19.99,
+          "lowest_near_mint_IT": 15.99,
+          "lowest_near_mint_IT_EU_only": 15.99,
+          "30d_average": 37.1,
+          "7d_average": 33.24,
+          "available_items": 291,
+          "graded": {
+            "psa": {
+              "psa10": 120
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "8": {
+                "median_price": 26.67,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 26.42,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 59.45,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "10": {
+                "median_price": 147.82,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 18.47,
+                "sample_size": 4
+              },
+              "10": {
+                "median_price": 50.23,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 13.34,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 22.43,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 81.12,
+                "sample_size": 5
+              }
+            },
+            "tag": {
+              "10": {
+                "median_price": 86.37,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 25.61
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 529,
+        "name": "aoki",
+        "slug": "aoki"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3844/zeraora-vmax-crz-gg42-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/zeraora-vmax-gg42",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3825",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3825"
+      }
+    },
+    {
+      "id": 11852,
+      "name": "Giratina VSTAR",
+      "name_numbered": "Giratina VSTAR GG69-v8",
+      "slug": "giratina-vstar",
+      "card_code_number": "CRZ GG69",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG69",
+      "hp": 280,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG69-v8",
+      "cardmarket_id": 691949,
+      "tcgplayer_id": 478100,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 258.95,
+          "lowest_near_mint_EU_only": 258.95,
+          "lowest_near_mint_DE": 260,
+          "lowest_near_mint_DE_EU_only": 260,
+          "lowest_near_mint_FR": 230,
+          "lowest_near_mint_FR_EU_only": 230,
+          "lowest_near_mint_ES": 225,
+          "lowest_near_mint_ES_EU_only": 225,
+          "lowest_near_mint_IT": 244.99,
+          "lowest_near_mint_IT_EU_only": 244.99,
+          "30d_average": 295.21,
+          "7d_average": 273.95,
+          "available_items": 362,
+          "graded": {
+            "psa": {
+              "psa10": 325,
+              "psa9": 290,
+              "psa8": 397
+            },
+            "cgc": {
+              "cgc10": 449
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 224.22,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 336,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 307.75,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 895.9,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 208.18,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 401.43,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 220.04,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 223.76,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 298.06,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 622.8,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 279.29,
+                "sample_size": 1
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 329.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 636.75,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 205.27
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 434,
+        "name": "AKIRA EGAWA",
+        "slug": "akira-egawa"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3871/giratina-vstar-crz-gg69-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/giratina-vstar-gg69",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3852",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3852"
+      }
+    },
+    {
+      "id": 12827,
+      "name": "Mewtwo VSTAR",
+      "name_numbered": "Mewtwo VSTAR GG44-v9",
+      "slug": "mewtwo-vstar",
+      "card_code_number": "CRZ GG44",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG44",
+      "hp": 280,
+      "rarity": "Rare Holo VSTAR",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG44-v9",
+      "cardmarket_id": 691924,
+      "tcgplayer_id": 477057,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 198,
+          "lowest_near_mint_EU_only": 198,
+          "lowest_near_mint_DE": 189.99,
+          "lowest_near_mint_DE_EU_only": 189.99,
+          "lowest_near_mint_FR": 224,
+          "lowest_near_mint_FR_EU_only": 224,
+          "lowest_near_mint_ES": 214.95,
+          "lowest_near_mint_ES_EU_only": 214.95,
+          "lowest_near_mint_IT": 165,
+          "lowest_near_mint_IT_EU_only": 165,
+          "30d_average": 205.33,
+          "7d_average": 208.95,
+          "available_items": 419,
+          "graded": {
+            "psa": {
+              "psa10": 324,
+              "psa9": 215
+            },
+            "bgs": {
+              "bgs10": 300
+            },
+            "cgc": {
+              "cgc10": 298,
+              "cgc9": 259
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 204,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 299.99,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 243.09,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 1069.61,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 224.24,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 275.58,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 181.87,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 217.79,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 419.29,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "9": {
+                "median_price": 139.39,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 450,
+                "sample_size": 2
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 289.92,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 396.33,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 219.93
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 373,
+        "name": "GOSSAN",
+        "slug": "gossan"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3846/mewtwo-vstar-crz-gg44-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/mewtwo-vstar-gg44",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3827",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3827"
+      }
+    },
+    {
+      "id": 13783,
+      "name": "Pikachu",
+      "name_numbered": "Pikachu 160-v10",
+      "slug": "pikachu",
+      "card_code_number": "CRZ 160",
+      "type": "singles",
+      "lang": "en",
+      "card_number": 160,
+      "hp": 70,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "Basic",
+      "tcgid": "swsh12pt5-160-v10",
+      "cardmarket_id": 691879,
+      "tcgplayer_id": 478103,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 37,
+          "lowest_near_mint_EU_only": 37,
+          "lowest_near_mint_DE": 32,
+          "lowest_near_mint_DE_EU_only": 32,
+          "lowest_near_mint_FR": 53.5,
+          "lowest_near_mint_FR_EU_only": 53.5,
+          "lowest_near_mint_ES": 33,
+          "lowest_near_mint_ES_EU_only": 33,
+          "lowest_near_mint_IT": 28.5,
+          "lowest_near_mint_IT_EU_only": 28.5,
+          "30d_average": 46.09,
+          "7d_average": 38.49,
+          "available_items": 915,
+          "graded": {
+            "psa": {
+              "psa10": 225,
+              "psa9": 90,
+              "psa8": 60
+            },
+            "bgs": {
+              "bgs9": 88,
+              "bgs8": 74
+            },
+            "cgc": {
+              "cgc10": 159,
+              "cgc9": 80,
+              "cgc8": 105
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "7": {
+                "median_price": 41.92,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 35.95,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 52.7,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 122,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 52.86,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 398.45,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "8": {
+                "median_price": 45.99,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 45.41,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 86.72,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 34.19,
+                "sample_size": 5
+              },
+              "8": {
+                "median_price": 44.95,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 58.4,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 180.2,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 121.88,
+                "sample_size": 4
+              }
+            },
+            "tag": {
+              "8": {
+                "median_price": 39.71,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 56.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 242.97,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 43.17
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 522,
+        "name": "You Iribi",
+        "slug": "you-iribi"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3802/pikachu-crz-160-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/pikachu-160",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3783",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3783"
+      }
+    },
+    {
+      "id": 14825,
+      "name": "Zeraora VMAX",
+      "name_numbered": "Zeraora VMAX GG42-v11",
+      "slug": "zeraora-vmax",
+      "card_code_number": "CRZ GG42",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG42",
+      "hp": 320,
+      "rarity": "Rare Holo VMAX",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VMAX",
+      "tcgid": "swsh12pt5gg-GG42-v11",
+      "cardmarket_id": 691922,
+      "tcgplayer_id": 477062,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 27,
+          "lowest_near_mint_EU_only": 27,
+          "lowest_near_mint_DE": 25,
+          "lowest_near_mint_DE_EU_only": 25,
+          "lowest_near_mint_FR": 54.99,
+          "lowest_near_mint_FR_EU_only": 54.99,
+          "lowest_near_mint_ES": 19.99,
+          "lowest_near_mint_ES_EU_only": 19.99,
+          "lowest_near_mint_IT": 15.99,
+          "lowest_near_mint_IT_EU_only": 15.99,
+          "30d_average": 37.1,
+          "7d_average": 33.24,
+          "available_items": 291,
+          "graded": {
+            "psa": {
+              "psa10": 120
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "8": {
+                "median_price": 26.67,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 26.42,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 59.45,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "10": {
+                "median_price": 147.82,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 18.47,
+                "sample_size": 4
+              },
+              "10": {
+                "median_price": 50.23,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 13.34,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 22.43,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 81.12,
+                "sample_size": 5
+              }
+            },
+            "tag": {
+              "10": {
+                "median_price": 86.37,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 31.09
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 529,
+        "name": "aoki",
+        "slug": "aoki"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3844/zeraora-vmax-crz-gg42-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/zeraora-vmax-gg42",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3825",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3825"
+      }
+    },
+    {
+      "id": 15852,
+      "name": "Giratina VSTAR",
+      "name_numbered": "Giratina VSTAR GG69-v12",
+      "slug": "giratina-vstar",
+      "card_code_number": "CRZ GG69",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG69",
+      "hp": 280,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG69-v12",
+      "cardmarket_id": 691949,
+      "tcgplayer_id": 478100,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 258.95,
+          "lowest_near_mint_EU_only": 258.95,
+          "lowest_near_mint_DE": 260,
+          "lowest_near_mint_DE_EU_only": 260,
+          "lowest_near_mint_FR": 230,
+          "lowest_near_mint_FR_EU_only": 230,
+          "lowest_near_mint_ES": 225,
+          "lowest_near_mint_ES_EU_only": 225,
+          "lowest_near_mint_IT": 244.99,
+          "lowest_near_mint_IT_EU_only": 244.99,
+          "30d_average": 295.21,
+          "7d_average": 273.95,
+          "available_items": 362,
+          "graded": {
+            "psa": {
+              "psa10": 325,
+              "psa9": 290,
+              "psa8": 397
+            },
+            "cgc": {
+              "cgc10": 449
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 224.22,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 336,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 307.75,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 895.9,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 208.18,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 401.43,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 220.04,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 223.76,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 298.06,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 622.8,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 279.29,
+                "sample_size": 1
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 329.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 636.75,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 210.75
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 434,
+        "name": "AKIRA EGAWA",
+        "slug": "akira-egawa"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3871/giratina-vstar-crz-gg69-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/giratina-vstar-gg69",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3852",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3852"
+      }
+    },
+    {
+      "id": 16827,
+      "name": "Mewtwo VSTAR",
+      "name_numbered": "Mewtwo VSTAR GG44-v13",
+      "slug": "mewtwo-vstar",
+      "card_code_number": "CRZ GG44",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG44",
+      "hp": 280,
+      "rarity": "Rare Holo VSTAR",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG44-v13",
+      "cardmarket_id": 691924,
+      "tcgplayer_id": 477057,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 198,
+          "lowest_near_mint_EU_only": 198,
+          "lowest_near_mint_DE": 189.99,
+          "lowest_near_mint_DE_EU_only": 189.99,
+          "lowest_near_mint_FR": 224,
+          "lowest_near_mint_FR_EU_only": 224,
+          "lowest_near_mint_ES": 214.95,
+          "lowest_near_mint_ES_EU_only": 214.95,
+          "lowest_near_mint_IT": 165,
+          "lowest_near_mint_IT_EU_only": 165,
+          "30d_average": 205.33,
+          "7d_average": 208.95,
+          "available_items": 419,
+          "graded": {
+            "psa": {
+              "psa10": 324,
+              "psa9": 215
+            },
+            "bgs": {
+              "bgs10": 300
+            },
+            "cgc": {
+              "cgc10": 298,
+              "cgc9": 259
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 204,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 299.99,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 243.09,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 1069.61,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 224.24,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 275.58,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 181.87,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 217.79,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 419.29,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "9": {
+                "median_price": 139.39,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 450,
+                "sample_size": 2
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 289.92,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 396.33,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 225.41
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 373,
+        "name": "GOSSAN",
+        "slug": "gossan"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3846/mewtwo-vstar-crz-gg44-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/mewtwo-vstar-gg44",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3827",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3827"
+      }
+    },
+    {
+      "id": 17783,
+      "name": "Pikachu",
+      "name_numbered": "Pikachu 160-v14",
+      "slug": "pikachu",
+      "card_code_number": "CRZ 160",
+      "type": "singles",
+      "lang": "en",
+      "card_number": 160,
+      "hp": 70,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "Basic",
+      "tcgid": "swsh12pt5-160-v14",
+      "cardmarket_id": 691879,
+      "tcgplayer_id": 478103,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 37,
+          "lowest_near_mint_EU_only": 37,
+          "lowest_near_mint_DE": 32,
+          "lowest_near_mint_DE_EU_only": 32,
+          "lowest_near_mint_FR": 53.5,
+          "lowest_near_mint_FR_EU_only": 53.5,
+          "lowest_near_mint_ES": 33,
+          "lowest_near_mint_ES_EU_only": 33,
+          "lowest_near_mint_IT": 28.5,
+          "lowest_near_mint_IT_EU_only": 28.5,
+          "30d_average": 46.09,
+          "7d_average": 38.49,
+          "available_items": 915,
+          "graded": {
+            "psa": {
+              "psa10": 225,
+              "psa9": 90,
+              "psa8": 60
+            },
+            "bgs": {
+              "bgs9": 88,
+              "bgs8": 74
+            },
+            "cgc": {
+              "cgc10": 159,
+              "cgc9": 80,
+              "cgc8": 105
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "7": {
+                "median_price": 41.92,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 35.95,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 52.7,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 122,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 52.86,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 398.45,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "8": {
+                "median_price": 45.99,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 45.41,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 86.72,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 34.19,
+                "sample_size": 5
+              },
+              "8": {
+                "median_price": 44.95,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 58.4,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 180.2,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 121.88,
+                "sample_size": 4
+              }
+            },
+            "tag": {
+              "8": {
+                "median_price": 39.71,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 56.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 242.97,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 48.65
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 522,
+        "name": "You Iribi",
+        "slug": "you-iribi"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3802/pikachu-crz-160-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/pikachu-160",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3783",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3783"
+      }
+    },
+    {
+      "id": 18825,
+      "name": "Zeraora VMAX",
+      "name_numbered": "Zeraora VMAX GG42-v15",
+      "slug": "zeraora-vmax",
+      "card_code_number": "CRZ GG42",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG42",
+      "hp": 320,
+      "rarity": "Rare Holo VMAX",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VMAX",
+      "tcgid": "swsh12pt5gg-GG42-v15",
+      "cardmarket_id": 691922,
+      "tcgplayer_id": 477062,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 27,
+          "lowest_near_mint_EU_only": 27,
+          "lowest_near_mint_DE": 25,
+          "lowest_near_mint_DE_EU_only": 25,
+          "lowest_near_mint_FR": 54.99,
+          "lowest_near_mint_FR_EU_only": 54.99,
+          "lowest_near_mint_ES": 19.99,
+          "lowest_near_mint_ES_EU_only": 19.99,
+          "lowest_near_mint_IT": 15.99,
+          "lowest_near_mint_IT_EU_only": 15.99,
+          "30d_average": 37.1,
+          "7d_average": 33.24,
+          "available_items": 291,
+          "graded": {
+            "psa": {
+              "psa10": 120
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "8": {
+                "median_price": 26.67,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 26.42,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 59.45,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "10": {
+                "median_price": 147.82,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 18.47,
+                "sample_size": 4
+              },
+              "10": {
+                "median_price": 50.23,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 13.34,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 22.43,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 81.12,
+                "sample_size": 5
+              }
+            },
+            "tag": {
+              "10": {
+                "median_price": 86.37,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 36.57
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 529,
+        "name": "aoki",
+        "slug": "aoki"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3844/zeraora-vmax-crz-gg42-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/zeraora-vmax-gg42",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3825",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3825"
+      }
+    },
+    {
+      "id": 19852,
+      "name": "Giratina VSTAR",
+      "name_numbered": "Giratina VSTAR GG69-v16",
+      "slug": "giratina-vstar",
+      "card_code_number": "CRZ GG69",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG69",
+      "hp": 280,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG69-v16",
+      "cardmarket_id": 691949,
+      "tcgplayer_id": 478100,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 258.95,
+          "lowest_near_mint_EU_only": 258.95,
+          "lowest_near_mint_DE": 260,
+          "lowest_near_mint_DE_EU_only": 260,
+          "lowest_near_mint_FR": 230,
+          "lowest_near_mint_FR_EU_only": 230,
+          "lowest_near_mint_ES": 225,
+          "lowest_near_mint_ES_EU_only": 225,
+          "lowest_near_mint_IT": 244.99,
+          "lowest_near_mint_IT_EU_only": 244.99,
+          "30d_average": 295.21,
+          "7d_average": 273.95,
+          "available_items": 362,
+          "graded": {
+            "psa": {
+              "psa10": 325,
+              "psa9": 290,
+              "psa8": 397
+            },
+            "cgc": {
+              "cgc10": 449
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 224.22,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 336,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 307.75,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 895.9,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 208.18,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 401.43,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 220.04,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 223.76,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 298.06,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 622.8,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 279.29,
+                "sample_size": 1
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 329.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 636.75,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 216.23
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 434,
+        "name": "AKIRA EGAWA",
+        "slug": "akira-egawa"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3871/giratina-vstar-crz-gg69-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/giratina-vstar-gg69",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3852",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3852"
+      }
+    },
+    {
+      "id": 20827,
+      "name": "Mewtwo VSTAR",
+      "name_numbered": "Mewtwo VSTAR GG44-v17",
+      "slug": "mewtwo-vstar",
+      "card_code_number": "CRZ GG44",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG44",
+      "hp": 280,
+      "rarity": "Rare Holo VSTAR",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VSTAR",
+      "tcgid": "swsh12pt5gg-GG44-v17",
+      "cardmarket_id": 691924,
+      "tcgplayer_id": 477057,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 198,
+          "lowest_near_mint_EU_only": 198,
+          "lowest_near_mint_DE": 189.99,
+          "lowest_near_mint_DE_EU_only": 189.99,
+          "lowest_near_mint_FR": 224,
+          "lowest_near_mint_FR_EU_only": 224,
+          "lowest_near_mint_ES": 214.95,
+          "lowest_near_mint_ES_EU_only": 214.95,
+          "lowest_near_mint_IT": 165,
+          "lowest_near_mint_IT_EU_only": 165,
+          "30d_average": 205.33,
+          "7d_average": 208.95,
+          "available_items": 419,
+          "graded": {
+            "psa": {
+              "psa10": 324,
+              "psa9": 215
+            },
+            "bgs": {
+              "bgs10": 300
+            },
+            "cgc": {
+              "cgc10": 298,
+              "cgc9": 259
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "9": {
+                "median_price": 204,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 299.99,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 243.09,
+                "sample_size": 3
+              },
+              "10": {
+                "median_price": 1069.61,
+                "sample_size": 5
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 224.24,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 275.58,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 181.87,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 217.79,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 419.29,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "9": {
+                "median_price": 139.39,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 450,
+                "sample_size": 2
+              }
+            },
+            "tag": {
+              "9": {
+                "median_price": 289.92,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 396.33,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 230.89
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 373,
+        "name": "GOSSAN",
+        "slug": "gossan"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3846/mewtwo-vstar-crz-gg44-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/mewtwo-vstar-gg44",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3827",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3827"
+      }
+    },
+    {
+      "id": 21783,
+      "name": "Pikachu",
+      "name_numbered": "Pikachu 160-v18",
+      "slug": "pikachu",
+      "card_code_number": "CRZ 160",
+      "type": "singles",
+      "lang": "en",
+      "card_number": 160,
+      "hp": 70,
+      "rarity": "Rare Secret",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "Basic",
+      "tcgid": "swsh12pt5-160-v18",
+      "cardmarket_id": 691879,
+      "tcgplayer_id": 478103,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 37,
+          "lowest_near_mint_EU_only": 37,
+          "lowest_near_mint_DE": 32,
+          "lowest_near_mint_DE_EU_only": 32,
+          "lowest_near_mint_FR": 53.5,
+          "lowest_near_mint_FR_EU_only": 53.5,
+          "lowest_near_mint_ES": 33,
+          "lowest_near_mint_ES_EU_only": 33,
+          "lowest_near_mint_IT": 28.5,
+          "lowest_near_mint_IT_EU_only": 28.5,
+          "30d_average": 46.09,
+          "7d_average": 38.49,
+          "available_items": 915,
+          "graded": {
+            "psa": {
+              "psa10": 225,
+              "psa9": 90,
+              "psa8": 60
+            },
+            "bgs": {
+              "bgs9": 88,
+              "bgs8": 74
+            },
+            "cgc": {
+              "cgc10": 159,
+              "cgc9": 80,
+              "cgc8": 105
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "7": {
+                "median_price": 41.92,
+                "sample_size": 1
+              },
+              "8": {
+                "median_price": 35.95,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 52.7,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 122,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "9": {
+                "median_price": 52.86,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 398.45,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "8": {
+                "median_price": 45.99,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 45.41,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 86.72,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "7": {
+                "median_price": 34.19,
+                "sample_size": 5
+              },
+              "8": {
+                "median_price": 44.95,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 58.4,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 180.2,
+                "sample_size": 5
+              }
+            },
+            "sgc": {
+              "10": {
+                "median_price": 121.88,
+                "sample_size": 4
+              }
+            },
+            "tag": {
+              "8": {
+                "median_price": 39.71,
+                "sample_size": 1
+              },
+              "9": {
+                "median_price": 56.2,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 242.97,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 54.13
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 522,
+        "name": "You Iribi",
+        "slug": "you-iribi"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3802/pikachu-crz-160-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/pikachu-160",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3783",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3783"
+      }
+    },
+    {
+      "id": 22825,
+      "name": "Zeraora VMAX",
+      "name_numbered": "Zeraora VMAX GG42-v19",
+      "slug": "zeraora-vmax",
+      "card_code_number": "CRZ GG42",
+      "type": "singles",
+      "lang": "en",
+      "card_number": "GG42",
+      "hp": 320,
+      "rarity": "Rare Holo VMAX",
+      "supertype": "Pokémon",
+      "card_type": "Pokémon",
+      "card_subtype": "VMAX",
+      "tcgid": "swsh12pt5gg-GG42-v19",
+      "cardmarket_id": 691922,
+      "tcgplayer_id": 477062,
+      "prices": {
+        "cardmarket": {
+          "currency": "EUR",
+          "lowest_near_mint": 27,
+          "lowest_near_mint_EU_only": 27,
+          "lowest_near_mint_DE": 25,
+          "lowest_near_mint_DE_EU_only": 25,
+          "lowest_near_mint_FR": 54.99,
+          "lowest_near_mint_FR_EU_only": 54.99,
+          "lowest_near_mint_ES": 19.99,
+          "lowest_near_mint_ES_EU_only": 19.99,
+          "lowest_near_mint_IT": 15.99,
+          "lowest_near_mint_IT_EU_only": 15.99,
+          "30d_average": 37.1,
+          "7d_average": 33.24,
+          "available_items": 291,
+          "graded": {
+            "psa": {
+              "psa10": 120
+            }
+          }
+        },
+        "ebay": {
+          "currency": "USD",
+          "graded": {
+            "ace": {
+              "8": {
+                "median_price": 26.67,
+                "sample_size": 2
+              },
+              "9": {
+                "median_price": 26.42,
+                "sample_size": 1
+              },
+              "10": {
+                "median_price": 59.45,
+                "sample_size": 5
+              }
+            },
+            "bgs": {
+              "10": {
+                "median_price": 147.82,
+                "sample_size": 1
+              }
+            },
+            "cgc": {
+              "9": {
+                "median_price": 18.47,
+                "sample_size": 4
+              },
+              "10": {
+                "median_price": 50.23,
+                "sample_size": 5
+              }
+            },
+            "psa": {
+              "8": {
+                "median_price": 13.34,
+                "sample_size": 5
+              },
+              "9": {
+                "median_price": 22.43,
+                "sample_size": 5
+              },
+              "10": {
+                "median_price": 81.12,
+                "sample_size": 5
+              }
+            },
+            "tag": {
+              "10": {
+                "median_price": 86.37,
+                "sample_size": 5
+              }
+            }
+          }
+        },
+        "tcg_player": {
+          "currency": "EUR",
+          "market_price": 42.05
+        }
+      },
+      "episode": {
+        "id": 21,
+        "name": "Crown Zenith",
+        "slug": "crown-zenith",
+        "lang": "en",
+        "released_at": "2023-01-20",
+        "logo": "https://images.tcggo.com/tcggo/storage/3641/crown-zenith-logo.png",
+        "symbol": "https://images.tcggo.com/tcggo/storage/3642/crown-zenith-symbol.png",
+        "code": "CRZ",
+        "cards_total": 160,
+        "cards_printed_total": 159,
+        "prices": {
+          "cardmarket": {
+            "total": 2049.81,
+            "currency": "EUR"
+          },
+          "tcgplayer": {
+            "total": 1736.13,
+            "currency": "EUR"
+          }
+        },
+        "game": {
+          "name": "Pokémon",
+          "slug": "pokemon"
+        },
+        "series": {
+          "id": 2,
+          "name": "Sword & Shield",
+          "slug": "sword-shield",
+          "lang": "en",
+          "logo": "https://images.tcggo.com/tcggo/storage/75976/conversions/SWSH_era-small.webp"
+        }
+      },
+      "artist": {
+        "id": 529,
+        "name": "aoki",
+        "slug": "aoki"
+      },
+      "image": "https://images.tcggo.com/tcggo/storage/3844/zeraora-vmax-crz-gg42-crown-zenith-pokemon.png",
+      "tcggo_url": "https://www.tcggo.com/pokemon/crown-zenith/zeraora-vmax-gg42",
+      "links": {
+        "cardmarket": "https://www.tcggo.com/external/cm/3825",
+        "tcgplayer": "https://www.tcggo.com/external/tcgplayer/3825"
+      }
+    }
+  ],
+  "paging": {
+    "current": 1,
+    "total": 1,
+    "per_page": 20
+  },
+  "results": 20
+}
