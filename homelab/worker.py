@@ -8,6 +8,9 @@ import logging
 import random
 import signal
 import time as clock_time
+from zoneinfo import ZoneInfo
+
+from psycopg.types.json import Jsonb
 
 from homelab import history_import, runs
 from homelab.budget import BudgetExceeded, BudgetGate
@@ -16,6 +19,7 @@ from homelab.clock import SystemClock
 from homelab.config import load_settings
 from homelab.db import connect, migrate
 from homelab.pipeline import PipelineDeps, default_renderer, execute_run
+from homelab.retention import prune
 from homelab.scheduler import on_tick
 from homelab.tcg_client import DEFAULT_FIXTURES, RecordedTCGClient, make_client
 from homelab.youtube_service import NoopUploader, YouTubeUploader, mark_orphans_uncertain
@@ -38,6 +42,21 @@ def run_catalog_sync(deps: PipelineDeps, run: runs.Run) -> None:
             runs.finish_run(deps.conn, run.id, 'failed', error=f'catalog sync: {exc.cause}')
         return
     runs.finish_run(deps.conn, run.id, 'succeeded')
+
+
+def maybe_prune(conn, clock, data_dir) -> None:
+    """Retention once per Brussels day."""
+    today = clock.now().astimezone(ZoneInfo('Europe/Brussels')).date().isoformat()
+    row = conn.execute("select value from settings where key = 'prune_last_day'").fetchone()
+    if row is not None and row['value'] == today:
+        return
+    report = prune(conn, clock, data_dir)
+    log.info('retention: %s videos, %s payloads, %s image folders',
+             report.videos_deleted, report.payloads_deleted, report.image_folders_deleted)
+    with conn.transaction():
+        conn.execute(
+            "insert into settings (key, value) values ('prune_last_day', %s) "
+            "on conflict (key) do update set value = excluded.value", (Jsonb(today),))
 
 
 def seed_recorded(conn, clock) -> int:
@@ -86,6 +105,7 @@ def main(argv=None) -> int:
     log.info('worker started (dry_run=%s)', settings.dry_run)
     while not stop['requested']:
         last_checked = on_tick(deps, last_checked)
+        maybe_prune(conn, clock, settings.data_dir)
         run = runs.claim_next_run(conn, clock)
         if run is None:
             clock_time.sleep(TICK_SECONDS)
