@@ -150,6 +150,19 @@ def move_to_top(conn, entry_id: int) -> None:
                      ((top if top is not None else 1) - 1, entry_id))
 
 
+def move_to_back(conn, entry_id: int) -> None:
+    """Requeue at the end of the open cycle. Used by dry runs so a rehearsal rotates through
+    the queue instead of picking the same set again."""
+    with conn.transaction():
+        cycle = conn.execute(
+            "select cycle_id from queue_entries where id = %s", (entry_id,)).fetchone()['cycle_id']
+        bottom = conn.execute(
+            "select coalesce(max(position), 0) as p from queue_entries where cycle_id = %s",
+            (cycle,)).fetchone()['p']
+        conn.execute("update queue_entries set state = 'queued', position = %s where id = %s",
+                     (bottom + 1, entry_id))
+
+
 def skip(conn, entry_id: int) -> None:
     with conn.transaction():
         conn.execute("update queue_entries set state = 'skipped' where id = %s", (entry_id,))

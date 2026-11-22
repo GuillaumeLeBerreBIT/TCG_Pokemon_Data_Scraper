@@ -151,7 +151,7 @@ def test_reconcile_without_match_leaves_video_uncertain(catalog, clock, tmp_path
     assert _video(catalog, run_id)['state'] == 'uncertain'
 
 
-def test_dry_run_never_touches_uploader_and_releases_entry(catalog, clock, tmp_path):
+def test_dry_run_never_touches_uploader_and_requeues_entry(catalog, clock, tmp_path):
     uploader = FakeUploader()
     run_id, run = _run(catalog, clock, dry_run=True)
 

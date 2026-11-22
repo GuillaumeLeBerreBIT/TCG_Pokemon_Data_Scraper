@@ -248,7 +248,7 @@ def _publish(deps: PipelineDeps, run: runs.Run) -> None:
         runs.finish_stage(conn, stage, 'skipped')
         runs.log(conn, run.id, 'info', 'dry run: upload skipped', stage='upload')
         if entry_id is not None:
-            selector.release(conn, entry_id, to_top=False)
+            selector.move_to_back(conn, entry_id)  # rehearsal rotates the queue; nothing is published
         runs.finish_run(conn, run.id, 'succeeded')
         return
 
