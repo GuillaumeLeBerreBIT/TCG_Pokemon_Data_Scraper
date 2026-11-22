@@ -98,7 +98,11 @@ def _reload(deps: PipelineDeps, run: runs.Run) -> runs.Run:
 def _pick(deps: PipelineDeps, run: runs.Run) -> bool:
     conn = deps.conn
     stage = runs.start_stage(conn, run.id, 'pick')
-    if run.subject_id is not None:
+    if run.queue_entry_id is not None:  # retry: inherit the held entry of the failed attempt
+        row = conn.execute("select subject_id from queue_entries where id = %s",
+                           (run.queue_entry_id,)).fetchone()
+        expansion_id, queue_entry_id = row['subject_id'], run.queue_entry_id
+    elif run.subject_id is not None:
         expansion_id = run.subject_id
         queue_entry_id = _open_entry_for(conn, expansion_id)
     else:
