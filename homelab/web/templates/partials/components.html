@@ -1,0 +1,24 @@
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/feather.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# Port of Origin UI's indicator and separator, driven by recorded stage results.
+   https://21st.dev/@originui/components/stepper/with-titles-and-descriptions
+   MIT notice in static/licenses/origin-ui.txt. #}
+{% macro stepper(stages) %}
+{% if stages %}
+<ol class="steps" aria-label="Run stages">
+  {% for stage in stages %}
+  <li class="step" data-state="{{ stage.status }}">
+    <span class="step-track" aria-hidden="true">
+      <span class="step-indicator">{{ icon('check') if stage.status == 'succeeded' else loop.index }}</span>
+      {% if not loop.last %}<span class="step-separator"></span>{% endif %}
+    </span>
+    <strong>{{ stage.name|replace('_', ' ') }}</strong>
+    <small>{{ stage.status }}{% if stage.seconds is defined and stage.seconds is not none %} · {{ stage.seconds }}s{% endif %}</small>
+    {% if stage.error_class %}<code>{{ stage.error_class }}</code>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% else %}<p class="muted">No stages yet.</p>{% endif %}
+{% endmacro %}

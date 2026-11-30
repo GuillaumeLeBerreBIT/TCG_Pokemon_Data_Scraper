@@ -1,7 +1,7 @@
 import psycopg
 import pytest
 
-from homelab.db import migrate
+from homelab.db import MIGRATIONS_DIR, migrate
 
 EXPECTED_TABLES = {
     'schema_migrations', 'expansions', 'catalog_syncs', 'cycles', 'queue_entries',
@@ -23,7 +23,7 @@ def test_migrate_applies_once_and_is_idempotent(db):
     assert migrate(db) == []
     assert migrate(db) == []
     names = [r['name'] for r in db.execute('select name from schema_migrations').fetchall()]
-    assert names == ['001_init.sql']
+    assert sorted(names) == sorted(path.name for path in MIGRATIONS_DIR.glob('*.sql'))
 
 
 def test_all_expected_tables_exist(db):
@@ -48,3 +48,19 @@ def test_runs_accepts_reconcile_kind(db):
     db.execute(
         "insert into runs (kind, trigger, status, dry_run) "
         "values ('reconcile', 'manual', 'queued', true)")
+
+
+def test_two_services_can_migrate_an_empty_schema_together(connect):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    connections = [connect(), connect()]
+    ready = Barrier(2)
+
+    def start(conn):
+        ready.wait(timeout=10)
+        return migrate(conn)
+
+    with ThreadPoolExecutor(2) as pool:
+        applied = list(pool.map(start, connections))
+    assert sorted(applied, key=len) == [[], sorted(p.name for p in MIGRATIONS_DIR.glob('*.sql'))]

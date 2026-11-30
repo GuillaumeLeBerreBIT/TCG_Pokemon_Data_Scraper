@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ draft.name }} · Draft {{ draft.id }}{% endblock %}
+{% block content %}
+<header class="page-head"><div><a href="/videos">Videos</a><h1>{{ draft.name }}</h1></div><span class="chip">{{ draft.state }}{% if draft.dry_run %} · dry run{% endif %}</span></header>
+{% if draft.dry_run %}<p class="muted">Preview with the shared Crown Zenith card sample and placeholder artwork.</p>{% endif %}
+{% if draft.state == 'waiting' %}<p>Upload queued. The worker checks the upload pause and approval before submitting.</p>{% endif %}
+{% if delivery %}
+<section class="card"><h2>Delivery</h2>
+<p><a href="/runs/{{ delivery.run_id }}">Upload attempt {{ delivery.run_id }}</a> · {{ delivery.state }}</p>
+{% if delivery.url %}<a href="{{ delivery.url }}">Watch on YouTube</a>{% endif %}
+{% if delivery.state == 'uncertain' %}<form method="post" action="/runs/{{ delivery.run_id }}/reconcile"><button>Reconcile upload</button></form>{% endif %}
+</section>{% endif %}
+{% for v in versions %}
+<section class="card version">
+  <div><h2>Version {{ v.id }}</h2><p>{{ v.context.card_count }} cards · Music {{ v.context.song_name }}</p>
+  {% if v.approved %}<span class="chip">Approved</span>{% endif %}
+  {% if v.size is not none %}
+  <video controls playsinline preload="metadata" src="/videos/versions/{{ v.id }}/media"></video>
+  <a href="/videos/versions/{{ v.id }}/media?download=true">Download MP4</a> · {{ v.size|filesizeformat }}
+  {% else %}<p>MP4 unavailable</p>{% endif %}
+  {% if v.size is not none %}
+  <p>{% if draft.pinned %}Pinned{% elif draft.media_delete_after %}Cleanup after {{ draft.media_delete_after }}{% else %}Retained for review{% endif %}</p>
+  {% endif %}
+  <a href="/videos/inputs/{{ v.render_run_id }}">Review inputs and render options</a></div>
+  <div><h3>YouTube text</h3>
+  {% if draft.state == 'ready' %}
+  <form method="post" action="/videos/versions/{{ v.id }}/text" class="editor">
+    <input type="hidden" name="revision" value="{{ v.revision }}">
+    <label>Title<input name="title" required maxlength="100" value="{{ v.title }}"></label>
+    <label>Description<textarea name="description" rows="7">{{ v.description }}</textarea></label>
+    <button>Save text</button>
+  </form>
+  {% else %}<strong>{{ v.title }}</strong><p class="description">{{ v.description }}</p>{% endif %}
+  {% if (draft.state == 'ready' or draft.state == 'waiting' and v.id == draft.current_version_id) and not v.approved and v.size is not none %}
+  <form method="post" action="/videos/versions/{{ v.id }}/approve">
+    <input type="hidden" name="revision" value="{{ v.revision }}">
+    <button>Approve this version and saved text</button>
+  </form>{% endif %}
+  {% if draft.state == 'ready' and v.size is not none %}
+  <form method="post" action="/videos/versions/{{ v.id }}/upload"><input type="hidden" name="revision" value="{{ v.revision }}"><button>Upload draft · version {{ v.id }}</button></form>
+  {% endif %}
+  {% if draft.state in ['ready','published','rehearsed'] and v.id != draft.current_version_id %}
+  <form method="post" action="/videos/versions/{{ v.id }}/discard"><button>Discard version {{ v.id }}</button></form>
+  {% endif %}</div>
+</section>
+{% endfor %}
+<section class="card"><h2>Attempts</h2><ul class="list">
+{% for r in attempts %}<li><a href="/runs/{{ r.id }}">Run {{ r.id }} · {{ r.kind }}</a> {{ r.status }}
+{% if r.error %} · {{ r.error }}{% endif %}
+{% if r.has_inputs and r.status in ['succeeded','failed'] %}<a href="/videos/inputs/{{ r.id }}">Inspect cards</a>{% endif %}</li>{% endfor %}
+</ul>
+{% if draft.state != 'abandoned' %}<form method="post" action="/videos/drafts/{{ draft.id }}/pin"><input type="hidden" name="pinned" value="{{ 'false' if draft.pinned else 'true' }}"><button>{{ 'Unpin' if draft.pinned else 'Pin draft' }}</button></form>{% endif %}
+{% if draft.state in ['ready','preparing'] %}<form method="post" action="/videos/drafts/{{ draft.id }}/abandon"><button>Discard draft and release set</button></form>{% endif %}
+</section>
+{% endblock %}

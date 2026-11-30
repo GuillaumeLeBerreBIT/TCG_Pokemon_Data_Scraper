@@ -4,6 +4,7 @@
 <section class="card">
   <h2>Up next</h2>
   {% include 'partials/queue_list.html' %}
+  <form method="post" action="/queue/run-next" class="inline"><button>Run full pipeline for next set</button></form>
   <form method="post" action="/catalog/sync" class="inline">
     <button type="submit">Sync catalog</button>
   </form>
@@ -11,6 +12,7 @@
 
 <section class="card">
   <h2>Catalog</h2>
+  {% if dry_run %}<p class="muted">Each rehearsal uses the same recorded Crown Zenith card sample and placeholder artwork.</p>{% endif %}
   <form method="get" action="/queue" class="search">
     <input type="search" name="q" value="{{ q }}" placeholder="Search sets" aria-label="Search sets">
     <button type="submit">Search</button>
@@ -29,8 +31,10 @@
         </td>
         <td>
           {% if not set.reason %}
+          <form method="post" action="/catalog/{{ set.id }}/create"><button>Create video</button></form>
+          <form method="post" action="/catalog/{{ set.id }}/inspect"><button>Inspect cards</button></form>
           <form method="post" action="/catalog/{{ set.id }}/publish-now">
-            <button type="submit">Publish now</button>
+            <button type="submit">Run full pipeline</button>
           </form>
           {% endif %}
         </td>

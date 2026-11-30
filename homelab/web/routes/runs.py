@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from homelab import runs
+from homelab import drafts, runs
 from homelab.web.deps import get_conn
 
 router = APIRouter()
@@ -52,28 +52,13 @@ def run_detail_page(run_id: int, request: Request, conn=Depends(get_conn)):
 
 @router.post('/runs/{run_id}/retry')
 def retry(run_id: int, request: Request, conn=Depends(get_conn)):
-    run = runs.run_detail(conn, run_id).run if conn.execute(
-        "select 1 from runs where id = %s", (run_id,)).fetchone() else None
-    if run is None:
+    if not conn.execute("select 1 from runs where id=%s", (run_id,)).fetchone():
         return HTMLResponse('Run not found', status_code=404)
-    if run.status != 'failed':
-        return HTMLResponse('Only failed runs can be retried. Reconcile uncertain uploads first.',
-                            status_code=409)
-    new_id = runs.create_run(conn, kind=run.kind, subject_id=run.subject_id, trigger='manual',
-                             dry_run=run.dry_run, queue_entry_id=run.context.get('queue_entry_id'),
-                             parent_run_id=run.id, attempt=run.attempt + 1)
-    runs.set_context(conn, new_id, **run.context)  # completed stages are skipped from this context
+    new_id = drafts.retry_run(conn, run_id)
     return RedirectResponse(f'/runs/{new_id}', status_code=303)
 
 
 @router.post('/runs/{run_id}/reconcile')
-def reconcile(run_id: int, request: Request, conn=Depends(get_conn)):
-    video = conn.execute(
-        "select id from videos where run_id = %s and state = 'uncertain'", (run_id,)).fetchone()
-    if video is None:
-        return HTMLResponse('No uncertain upload for this run.', status_code=409)
-    run = runs.run_detail(conn, run_id).run
-    new_id = runs.create_run(conn, kind='reconcile', subject_id=None, trigger='manual',
-                             dry_run=run.dry_run, parent_run_id=run_id)
-    runs.set_context(conn, new_id, video_id=video['id'])
+def reconcile(run_id: int, conn=Depends(get_conn)):
+    new_id = drafts.enqueue_reconcile(conn, run_id)
     return RedirectResponse(f'/runs/{new_id}', status_code=303)

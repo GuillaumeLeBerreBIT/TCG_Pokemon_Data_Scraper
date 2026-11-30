@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Inspect {{ source.context.expansion_name }}{% endblock %}
+{% block content %}
+<header class="page-head"><div><a href="/videos/drafts/{{ draft.id }}">Draft {{ draft.id }}</a><h1>{{ source.context.expansion_name }}</h1></div></header>
+<section class="card"><h2>Ranked cards</h2><ol class="line-list">
+{% for name, card in cards %}<li><img class="card-thumb" loading="lazy" src="/videos/inputs/{{ source.id }}/art?card={{ name|urlencode }}" alt="">
+<div><strong>{{ loop.index }}. {{ name }}</strong><p>{{ card|card_price }}{% if card.psa10Price %} · PSA 10 ${{ '%.2f'|format(card.psa10Price) }}{% endif %}</p></div></li>{% endfor %}
+</ol></section>
+<section class="card"><h2>Render options</h2>
+{% if missing %}<p>Files to fetch again</p><ul>{% for name in missing %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}
+{% if draft.state in ['ready','preparing'] and source.status in ['succeeded','failed'] %}
+<form class="editor" method="post" action="/videos/inputs/{{ source.id }}/render">
+<label>Background<select name="background"><option value="">Choose automatically</option>{% for name in backgrounds %}<option>{{ name }}</option>{% endfor %}</select></label>
+<label>Music<select name="music"><option value="">Default track selection</option>{% for name in tracks %}<option>{{ name }}</option>{% endfor %}</select></label>
+{% if missing %}<label><input required type="checkbox" name="refetch" value="true"> Fetch the set again using the TCG budget</label>{% endif %}
+<button>Create video version</button></form>{% endif %}</section>
+{% endblock %}

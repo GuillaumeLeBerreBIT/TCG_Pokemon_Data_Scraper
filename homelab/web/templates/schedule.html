@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+<h1>Schedule</h1>
+<section class="card">
+  <h2>Worker controls</h2>
+  {% for key,label in [('renders_paused','scheduled renders'),('uploads_paused','uploads'),('worker_paused','worker after current job')] %}
+    <form method="post" action="/schedule/controls/{{ key }}" class="search">
+      <input type="hidden" name="paused" value="{{ 'false' if pauses[key] else 'true' }}">
+      <button type="submit">{{ 'Resume' if pauses[key] else 'Pause' }} {{ label }}</button>
+      {% if pauses[key] %}<span class="chip">Paused</span>{% endif %}
+    </form>
+  {% endfor %}
+  {% if pauses.uploads_paused %}<p>Uploads already in flight can finish. <a href="/videos?tab=drafts">View waiting drafts</a></p>{% endif %}
+</section>
+<section class="card">
+  <h2>Recurring rules</h2>
+  <form method="post" action="/schedule/rules">
+    <p><label>Schedule mode <select name="mode">
+      <option value="pipeline"{% if mode == 'pipeline' %} selected{% endif %}>Full pipeline</option>
+      <option value="split"{% if mode == 'split' %} selected{% endif %}>Separate renders and uploads</option>
+    </select></label></p>
+    <p><label>Publishing policy <select name="policy">
+      <option value="automatic"{% if not approval %} selected{% endif %}>Automatic publishing</option>
+      <option value="review"{% if approval %} selected{% endif %}>Require approval before upload</option>
+    </select></label></p>
+    <p><label>Full-pipeline slots <input name="pipeline_slots" value="{{ slots }}" required></label></p>
+    <fieldset><legend>Separate renders and uploads</legend>
+      <p><label>Render windows <input name="windows" value="{{ windows }}" required></label>
+        <small>HH:MM-HH:MM, separated by commas. Overnight windows start on the selected day.</small></p>
+      <p><label>Target ready drafts <input type="number" name="target" value="{{ rules.target }}" min="1" required></label></p>
+      {% for key,label in [('render_days','Render weekdays'),('upload_days','Upload weekdays')] %}
+      <fieldset><legend>{{ label }}</legend>
+        {% for weekday in weekdays %}<label><input type="checkbox" name="{{ key }}" value="{{ loop.index0 }}"{% if loop.index0 in rules[key] %} checked{% endif %}> {{ weekday }}</label> {% endfor %}
+      </fieldset>
+      {% endfor %}
+      <p><label>Upload slots <input name="upload_slots" value="{{ rules.upload_slots|join(', ') }}" required></label>
+        <small>HH:MM, separated by commas.</small></p>
+    </fieldset>
+    <p><button type="submit">Save recurring rules</button></p>
+  </form>
+</section>
+<section id="occurrences" class="card">
+  <h2>Seven-day calendar</h2>
+  <p>All times are local to Brussels. Slots show the requested start time.</p>
+  {% for day, occurrences in days.items() %}
+  <h3>{{ day.strftime('%A %d %B') }}</h3>
+  <ul>
+    <li><strong>00:00</strong> · Retention on the first available worker tick{% if not request.app.state.settings.dry_run %} · <strong>06:00</strong> · YouTube statistics refresh when quota permits{% endif %}</li>
+    {% if day == catalog_day %}<li>Catalog sync due when the worker and TCG budget are available</li>{% endif %}
+    {% for o in occurrences %}
+    <li id="occurrence-{{ o.id }}">
+      <strong>{{ o.start }}{% if o.end %}–{{ o.end }}{% endif %}</strong> · {{ {'pipeline':'Full pipeline', 'upload':'Upload', 'render':'Render window'}[o.kind] }}
+      {% if o.draft_id %} · <a href="/videos/drafts/{{ o.draft_id }}">{{ o.set_name }} · draft {{ o.draft_id }}, version {{ o.version_id }}</a>
+      {% elif o.kind == 'upload' and o.status == 'planned' %} · Empty slot{% endif %}
+      {% if o.run_id %} · <a href="/runs/{{ o.run_id }}">Run {{ o.run_id }} · {{ o.run_status }}</a>{% endif %}
+      {% if o.reason %} · {{ o.reason }}{% endif %}
+      {% if o.status == 'skipped' %} · Skipped{% endif %}
+      {% if o.kind == 'upload' and o.run_id and o.delay %} · {{ o.delay }} min {{ 'late' if o.started_at else 'waiting for worker' }}{% endif %}
+      {% if o.editable %}
+        <form method="post" action="/schedule/occurrences/{{ o.id }}" class="search">
+          <button name="action" value="skip">Skip occurrence</button>
+          {% if o.kind == 'upload' and versions %}
+          <label>Version <select name="version_id">{% for v in versions %}<option value="{{ v.id }}"{% if o.version_id == v.id %} selected{% endif %}>{{ v.name }} · v{{ v.id }}</option>{% endfor %}</select></label>
+          <button name="action" value="replace">Assign version</button>
+          {% endif %}
+        </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endblock %}

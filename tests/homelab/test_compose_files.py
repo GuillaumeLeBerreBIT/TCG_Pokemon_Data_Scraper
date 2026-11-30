@@ -45,3 +45,8 @@ def test_github_workflow_is_unchanged_from_main():
     result = subprocess.run(['git', 'diff', '--quiet', 'main', '--', '.github/workflows/upload_video.yml'],
                             cwd=ROOT)
     assert result.returncode == 0
+
+
+def test_web_command_disables_websockets():
+    # The websockets==10.4 pin in requirements.txt breaks uvicorn's websocket module at startup.
+    assert '--ws none' in _compose()['services']['web']['command']

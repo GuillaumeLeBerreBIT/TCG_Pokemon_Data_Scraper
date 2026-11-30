@@ -5,7 +5,7 @@
 .env.*
 db/
 token/
-auth/
+auth/*.json
 temp/
 video/
 music/

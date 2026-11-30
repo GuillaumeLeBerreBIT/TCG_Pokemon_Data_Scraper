@@ -1,7 +1,5 @@
-import re
-from pathlib import Path
-
 import pytest
+from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
 
 from homelab import redact, runs
@@ -36,8 +34,10 @@ def test_detail_shows_stages_in_order_and_logs(db, clock, client):
     run_id = _run_with_stages(db, clock, [('pick', 'succeeded', None), ('fetch', 'succeeded', None),
                                           ('render', 'failed', 'render')])
     text = client.get(f'/runs/{run_id}').text
-    names = re.findall(r'class="stage stage-\w+">\s*(\w+)', text)
-    assert names == ['pick', 'fetch', 'render']
+    steps = BeautifulSoup(text, 'html.parser').select('ol[aria-label="Run stages"] > li')
+    assert [(step.strong.get_text(strip=True), step['data-state']) for step in steps] == [
+        ('pick', 'succeeded'), ('fetch', 'succeeded'), ('render', 'failed'),
+    ]
     assert 'first log line' in text and 'second log line' in text
 
 
@@ -69,3 +69,14 @@ def test_logged_secret_is_redacted(db, clock, client):
     assert 'SECRET-KEY-123456' not in text
     assert '***' in text
     redact.clear()
+
+
+def test_repeated_reconcile_links_one_lookup_to_the_draft(db, clock, client):
+    failed = _run_with_stages(db, clock, [('upload', 'failed', 'youtube')], status='uncertain',
+                              context={'draft_id': 12, 'version_id': 21})
+    db.execute("insert into videos(run_id,subject_id,state) values (%s,230,'uncertain')", (failed,))
+    attempts = [client.post(f'/runs/{failed}/reconcile', follow_redirects=False) for _ in range(2)]
+    assert all(r.status_code == 303 for r in attempts)
+    assert attempts[0].headers['location'] == attempts[1].headers['location']
+    child = db.execute("select context from runs where parent_run_id=%s", (failed,)).fetchone()
+    assert child['context']['draft_id'] == 12 and child['context']['version_id'] == 21

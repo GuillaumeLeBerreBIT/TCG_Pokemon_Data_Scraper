@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Publishing history{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Publishing history</h1></header>
+<section class="card"><h2>Unmatched set names</h2>
+{% for name in names %}<form class="editor" method="post" action="/history/resolve">
+<input type="hidden" name="name" value="{{ name }}">
+<label>{{ name }}<select name="expansion_id" required><option value="">Choose a catalog set</option>
+{% for set in sets %}<option value="{{ set.id }}">{{ set.name }} · {{ set.id }}</option>{% endfor %}</select></label>
+<button>Save mapping</button></form>{% else %}<p>All imported set names are resolved.</p>{% endfor %}
+</section>{% endblock %}

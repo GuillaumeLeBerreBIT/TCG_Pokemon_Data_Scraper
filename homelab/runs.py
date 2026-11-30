@@ -61,20 +61,33 @@ def create_run(conn, *, kind: str, subject_id: Optional[int], trigger: str, dry_
     return row['id']
 
 
+def next_runnable(conn, now, *, lock=False):
+    from homelab.schedule import requires_approval, uploads_paused, worker_paused
+    if worker_paused(conn):
+        return None
+    return conn.execute(
+        "select r.id,r.kind,e.name from runs r left join expansions e on e.id=r.subject_id where "
+        "(r.status='queued' or (r.status='waiting_budget' and waiting_until <= %s) "
+        "or (r.status='waiting_upload' and not %s and (not %s or exists "
+        "(select 1 from draft_versions v where v.id=(r.context->>'version_id')::int and v.approved)))) "
+        "and not (r.kind in ('set','render') and not (r.context ? 'video_path') and r.trigger='schedule' and exists "
+        "(select 1 from settings where key='renders_paused' and value='true'::jsonb)) "
+        "order by r.id limit 1" + (" for update of r skip locked" if lock else ""),
+        (now, uploads_paused(conn), requires_approval(conn))).fetchone()
+
+
 def claim_next_run(conn, clock) -> Optional[Run]:
-    """Take the oldest queued run, or a waiting run whose wait has ended.
-    FOR UPDATE SKIP LOCKED keeps two claimers from getting the same run."""
+    """Claim the same next eligible job shown on Home, under the publishing controls lock."""
+    from homelab.schedule import lock_publishing_controls
     now = clock.now()
     with conn.transaction():
-        row = conn.execute(
-            "update runs set status = 'running', started_at = %s "
-            "where id = (select id from runs "
-            "            where status = 'queued' "
-            "               or (status = 'waiting_budget' and waiting_until <= %s) "
-            "            order by id for update skip locked limit 1) "
-            "returning *",
-            (now, now)).fetchone()
-    return _run(row) if row else None
+        lock_publishing_controls(conn)
+        job = next_runnable(conn, now, lock=True)
+        if not job:
+            return None
+        row = conn.execute("update runs set status='running',started_at=coalesce(started_at,%s) "
+                           "where id=%s returning *", (now, job['id'])).fetchone()
+    return _run(row)
 
 
 def set_context(conn, run_id: int, **updates) -> None:
@@ -129,7 +142,7 @@ def wait_for_budget(conn, run_id: int, retry_at: datetime) -> None:
 def active_run(conn) -> Optional[Run]:
     with conn.transaction():
         row = conn.execute(
-            "select * from runs where status = any(%s) order by id desc limit 1",
+            "select * from runs where status = any(%s) order by (status='running') desc,id desc limit 1",
             (list(ACTIVE_STATUSES),)).fetchone()
     return _run(row) if row else None
 

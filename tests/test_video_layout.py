@@ -16,9 +16,11 @@ def make_renderer(root):
     (root / 'temp' / 'images').mkdir(parents=True, exist_ok=True)
     if not (root / 'font').exists():
         (root / 'font').symlink_to(REPO / 'font', target_is_directory=True)
-    # Avoid __init__: it refreshes Google credentials and is unnecessary for rendering.
+    # The frame-only fixture writes its intermediates under the test directory.
     renderer = VideoCreation.__new__(VideoCreation)
     renderer.BASE_DIR = str(root)
+    renderer.temp_folder = str(root / 'temp')
+    renderer.progress = None
     renderer.width, renderer.height = 1080, 1980
     renderer.shorts_safe_bottom = 1730
     renderer._name_font_cache = {}
@@ -100,6 +102,23 @@ class VideoLayoutTests(unittest.TestCase):
         Image.new('RGBA', (600, 200), '#245684').save(logo)
         self.renderer.create_header_image(str(logo))
         self.assertTrue(Path(self.renderer.header_image_path).exists())
+
+    @patch('app.VideoCreation.GoogleAuth.get_credentials', side_effect=AssertionError('Drive auth attempted'))
+    def test_render_cleanup_preserves_reusable_media_and_dry_run_needs_no_credentials(self, auth):
+        with tempfile.TemporaryDirectory() as directory:
+            music_path = Path(directory) / 'Artist_Track.wav'
+            preview = VideoCreation('sample', self.card_path, dry_run=True)
+            soundtrack = preview.get_music_path()
+            self.assertGreater(soundtrack.stat().st_size, 44)
+            music_path.write_bytes(soundtrack.read_bytes())
+            preview.clean_temp_folder()
+            operator = VideoCreation('sample', self.card_path, background_path=self.card_path,
+                                     music_path=str(music_path))
+            self.assertEqual(operator.get_music_path(), str(music_path))
+            self.assertEqual(operator.get_background_image(), self.card_path)
+            operator.clean_temp_folder()
+            self.assertTrue(music_path.is_file())
+            self.assertTrue(Path(self.card_path).is_file())
 
     def test_supplied_psa_payload_and_incomplete_variants(self):
         card = {'prices': {'ebay': {'currency': 'USD', 'graded': {

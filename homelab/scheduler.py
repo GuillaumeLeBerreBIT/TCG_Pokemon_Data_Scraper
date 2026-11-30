@@ -9,14 +9,14 @@ from zoneinfo import ZoneInfo
 
 from psycopg.types.json import Jsonb
 
-from homelab import runs, selector
+from homelab import drafts, runs, schedule, selector
 from homelab.catalog import last_complete_sync
 from homelab.pipeline import PipelineDeps
 from homelab.youtube_service import (STATS_BATCH, STATS_UNITS, YOUTUBE_DAILY_UNITS,
                                      refresh_stats, youtube_units_today)
 
 TZ = 'Europe/Brussels'
-DEFAULT_SLOTS = [time(11), time(14), time(17), time(20), time(22)]
+DEFAULT_SLOTS = schedule.DEFAULT_SLOTS
 MAX_ATTEMPTS = 3
 CATALOG_MAX_AGE = timedelta(days=30)
 STATS_HOUR = 6  # local hour after which the daily stats refresh may run
@@ -40,48 +40,70 @@ def due_slot(now: datetime, last_checked: datetime, slots: list, tz: str = TZ) -
 
 
 def get_slots(conn) -> list:
-    row = conn.execute("select value from settings where key = 'slots'").fetchone()
-    if row is None:
-        return list(DEFAULT_SLOTS)
-    return [time.fromisoformat(value) for value in row['value']]
+    return schedule.pipeline_slots(conn)
 
 
 def set_slots(conn, slots: list) -> None:
     with conn.transaction():
-        conn.execute(
-            "insert into settings (key, value) values ('slots', %s) "
-            "on conflict (key) do update set value = excluded.value",
-            (Jsonb([s.strftime('%H:%M') for s in slots]),))
+        schedule.lock_calendar(conn)
+        schedule.save_setting(conn, 'slots', [s.strftime('%H:%M') for s in slots])
 
 
 def on_tick(deps: PipelineDeps, last_checked: datetime, now: Optional[datetime] = None) -> datetime:
-    """Create the runs a due slot calls for. Returns the new last-checked instant."""
     conn = deps.conn
     now = now or deps.clock.now()
-    if not deps.settings.dry_run:
+    if not deps.settings.dry_run and not schedule.worker_paused(conn):
         _maybe_enqueue_catalog_sync(deps)
         _maybe_refresh_stats(deps, now)
-    if due_slot(now, last_checked, get_slots(conn)) is None:
-        return now
+    with conn.transaction():
+        schedule.lock_calendar(conn)
+        # Only an occurrence within its requested minute can start a new upload.
+        # Older materialized occurrences still receive a visible skip reason.
+        schedule.refresh_calendar(conn, now, deps.settings.dry_run, since=last_checked)
+        due = conn.execute(
+            "select * from schedule_occurrences where status='planned' and starts_at<=%s "
+            "order by case kind when 'render' then 1 else 0 end, starts_at", (now,)).fetchall()
+        for item in due:
+            if item['kind'] == 'upload':
+                schedule.process_upload(conn, item, now, deps.settings.dry_run)
+            elif item['kind'] == 'render':
+                schedule.process_render(conn, item, now, deps.settings.dry_run)
+            elif now - item['starts_at'] >= timedelta(minutes=1):
+                schedule.skip(conn, item, 'Missed full-pipeline slot')
+            elif schedule.worker_paused(conn) or schedule.setting(conn, 'renders_paused', False):
+                schedule.skip(conn, item, 'Worker paused' if schedule.worker_paused(conn)
+                              else 'Scheduled renders paused')
+            else:
+                run_id = _enqueue_pipeline(deps)
+                status = conn.execute("select status from runs where id=%s", (run_id,)).fetchone()
+                skipped = status['status'] == 'skipped'
+                conn.execute("update schedule_occurrences set status=%s,reason=%s,run_id=%s "
+                             "where id=%s", ('skipped' if skipped else 'queued',
+                             'Worker busy' if skipped else None, run_id, item['id']))
+    return now
 
+
+def _enqueue_pipeline(deps):
+    conn = deps.conn
     if runs.active_run(conn) is not None:
         skipped = runs.create_run(conn, kind='set', subject_id=None, trigger='schedule',
                                   dry_run=deps.settings.dry_run, status='skipped')
         runs.log(conn, skipped, 'info', 'slot skipped: run in progress')
-        return now
+        return skipped
 
     failed = _latest_failed_set_run(conn)
     if failed is not None and failed['entry_id'] is not None:
         if failed['attempt'] < MAX_ATTEMPTS:
-            runs.create_run(conn, kind='set', subject_id=None, trigger='schedule',
-                            dry_run=failed['dry_run'], queue_entry_id=failed['entry_id'],
-                            parent_run_id=failed['id'], attempt=failed['attempt'] + 1)
-            return now
-        selector.release(conn, failed['entry_id'], to_top=True)
+            try:
+                return drafts.retry_run(conn, failed['id'], trigger='schedule')
+            except drafts.DraftConflict:
+                pass  # An operator changed or closed the draft. Select the next eligible set.
+        elif not conn.execute("select id from drafts where queue_entry_id=%s and state not in "
+                              "('abandoned','published','rehearsed') limit 1", (failed['entry_id'],)).fetchone():
+            selector.release(conn, failed['entry_id'], to_top=True)
 
-    runs.create_run(conn, kind='set', subject_id=None, trigger='schedule',
-                    dry_run=deps.settings.dry_run)
-    return now
+    return runs.create_run(conn, kind='set', subject_id=None, trigger='schedule',
+                           dry_run=deps.settings.dry_run)
 
 
 def _latest_failed_set_run(conn) -> Optional[dict]:

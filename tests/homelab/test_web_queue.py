@@ -37,7 +37,9 @@ def test_move_to_top_then_skip_change_the_queue(db, client):
     assert _queued(db)['subject_id'] == last['subject_id']
 
     top = _queued(db)
-    assert client.post(f'/queue/{top["id"]}/skip').status_code == 200
+    skip_url = f'/queue/{top["id"]}/skip'
+    assert f'hx-post="{skip_url}"' in client.get('/queue').text
+    assert client.post(skip_url).status_code == 200
     state = db.execute("select state from queue_entries where id = %s", (top['id'],)).fetchone()
     assert state['state'] == 'skipped'
 

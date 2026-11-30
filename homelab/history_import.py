@@ -5,6 +5,7 @@ just before a reset is that month's total. Live runs are blocked while any name 
 history cannot be mapped to a catalog set.
 """
 import json
+import random
 import subprocess
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -12,6 +13,9 @@ from pathlib import Path
 from typing import Optional
 
 from psycopg.types.json import Jsonb
+
+from homelab import selector
+from homelab.clock import SystemClock
 
 
 @dataclass(frozen=True)
@@ -104,24 +108,17 @@ def import_history(conn, snapshots: list) -> ImportReport:
             "on conflict (key) do update set value = excluded.value",
             (Jsonb([{'month': month, 'total': total}
                     for month, total in _monthly_totals(snapshots).items()]),))
+        cycle_id = selector.ensure_cycle(conn, SystemClock(), random.Random()) if current else None
         for name in result.unmapped:
+            cycle = cycle_id if current and name in current.used_names else None
             conn.execute(
-                "insert into import_unmapped (name, month) values (%s, %s) "
-                "on conflict (name) do nothing", (name, current.month if current else None))
-        if current is not None:
-            subjects = []
+                "insert into import_unmapped (name, month, cycle_id) values (%s,%s,%s) "
+                "on conflict (name) do update set cycle_id=excluded.cycle_id",
+                (name, current.month if current else None, cycle))
+        if current and cycle_id:
             for name in current.used_names:
-                expansion_id = result.mapped.get(name)
-                if expansion_id is not None and expansion_id not in subjects:
-                    subjects.append(expansion_id)
-            if subjects:
-                cycle = conn.execute(
-                    "insert into cycles (started_at) values (now()) returning id").fetchone()['id']
-                for position, subject_id in enumerate(subjects, start=1):
-                    conn.execute(
-                        "insert into queue_entries (cycle_id, kind, subject_id, position, state) "
-                        "values (%s, 'set', %s, %s, 'published')",
-                        (cycle, subject_id, position))
+                if name in result.mapped:
+                    _mark_imported(conn, cycle_id, result.mapped[name])
     return ImportReport(months=len(snapshots), mapped=len(result.mapped),
                         unmapped=len(result.unmapped))
 
@@ -133,7 +130,23 @@ def live_run_blockers(conn) -> list:
     return [r['name'] for r in rows]
 
 
+def _mark_imported(conn, cycle_id, expansion_id):
+    conn.execute(
+        "insert into queue_entries(cycle_id,subject_id,position,state) "
+        "values (%s,%s,(select coalesce(max(position),0)+1 from queue_entries where cycle_id=%s),'published') "
+        "on conflict(cycle_id,kind,subject_id) do update set state='published'",
+        (cycle_id, expansion_id, cycle_id))
+
+
 def resolve_unmapped(conn, name: str, expansion_id: int) -> None:
     with conn.transaction():
-        conn.execute("update import_unmapped set resolved_expansion_id = %s where name = %s",
-                     (expansion_id, name))
+        row = conn.execute("select * from import_unmapped where name=%s for update", (name,)).fetchone()
+        if not row or not conn.execute("select id from expansions where id=%s", (expansion_id,)).fetchone():
+            raise ValueError('Choose an existing history name and catalog set.')
+        if row['resolved_expansion_id'] is not None:
+            if row['resolved_expansion_id'] != expansion_id:
+                raise ValueError('This name is already mapped to another set.')
+            return
+        conn.execute("update import_unmapped set resolved_expansion_id=%s where name=%s", (expansion_id, name))
+        if row['cycle_id']:
+            _mark_imported(conn, row['cycle_id'], expansion_id)

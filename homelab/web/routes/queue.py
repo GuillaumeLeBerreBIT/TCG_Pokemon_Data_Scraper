@@ -2,7 +2,7 @@ from datetime import date
 from html import escape
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from homelab import runs, selector
@@ -67,18 +67,39 @@ def _up_next_partial(request: Request, conn) -> HTMLResponse:
         request, 'partials/queue_list.html', _queue_context(request, conn))
 
 
+def _lock_queued(conn, entry_id):
+    entry = conn.execute("select state from queue_entries where id=%s for update", (entry_id,)).fetchone()
+    if not entry:
+        raise HTTPException(404, 'Queue entry unavailable.')
+    if entry['state'] != 'queued':
+        raise HTTPException(409, 'Only queued sets can be reordered or skipped.')
+
+
 @router.post('/queue/{entry_id}/skip')
 def skip(entry_id: int, request: Request, conn=Depends(get_conn)):
-    selector.skip(conn, entry_id)
+    with conn.transaction():
+        _lock_queued(conn, entry_id)
+        selector.skip(conn, entry_id)
     return _up_next_partial(request, conn)
 
 
 @router.post('/queue/{entry_id}/move-top')
 def move_top(entry_id: int, request: Request, conn=Depends(get_conn)):
-    selector.move_to_top(conn, entry_id)
+    with conn.transaction():
+        _lock_queued(conn, entry_id)
+        selector.move_to_top(conn, entry_id)
     return _up_next_partial(request, conn)
 
 
+@router.post('/queue/run-next')
+def run_next(request: Request, conn=Depends(get_conn)):
+    run_id = runs.create_run(conn, kind='set', subject_id=None, trigger='manual',
+                             dry_run=request.app.state.settings.dry_run)
+    return RedirectResponse(f'/runs/{run_id}', status_code=303)
+
+
+@router.post('/catalog/{expansion_id}/inspect')
+@router.post('/catalog/{expansion_id}/create')
 @router.post('/catalog/{expansion_id}/publish-now')
 def publish_now(expansion_id: int, request: Request, conn=Depends(get_conn)):
     row = conn.execute("select raw from expansions where id = %s", (expansion_id,)).fetchone()
@@ -88,7 +109,9 @@ def publish_now(expansion_id: int, request: Request, conn=Depends(get_conn)):
     if reason:
         label = REASON_LABELS.get(reason, reason)
         return HTMLResponse(f'Cannot publish: {escape(label)}', status_code=400)
-    run_id = runs.create_run(conn, kind='set', subject_id=expansion_id, trigger='manual',
+    action = request.url.path.rsplit('/', 1)[1]
+    kind = {'create': 'render', 'inspect': 'inspect', 'publish-now': 'set'}[action]
+    run_id = runs.create_run(conn, kind=kind, subject_id=expansion_id, trigger='manual',
                              dry_run=request.app.state.settings.dry_run)
     return RedirectResponse(f'/runs/{run_id}', status_code=303)
 

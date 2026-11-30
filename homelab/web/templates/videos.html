@@ -1,6 +1,16 @@
 {% extends 'base.html' %}
 {% block title %}Videos{% endblock %}
 {% block content %}
+<header class="page-head"><h1>Videos</h1><a href="/schedule">Upload settings</a></header>
+<section class="card">
+  <h2>Drafts</h2>
+  {% if paused %}<p>Uploads paused. An upload already in flight can finish.</p>{% endif %}
+  <ul class="line-list">
+  {% for d in drafts %}
+    <li><a href="/videos/drafts/{{ d.id }}">{{ d.name }}</a><span>{{ d.state }}{% if d.dry_run %} · dry run{% endif %}</span></li>
+  {% else %}<li>Create a video from the <a href="/queue">catalog</a> to review it here.</li>{% endfor %}
+  </ul>
+</section>
 <section class="card">
   <h2>Coverage by month</h2>
   <div class="grid-2">
@@ -19,14 +29,14 @@
   </div>
 </section>
 
-<section class="card">
-  <h2>Videos</h2>
+<section class="card" id="published">
+  <h2>Published</h2>
   <table class="catalog">
     <thead><tr><th>Set</th><th>Published</th><th>Views</th><th>Change</th><th>Likes</th><th></th></tr></thead>
     <tbody>
     {% for v in videos %}
       <tr>
-        <td>{{ v.set_name or 'unknown set' }}</td>
+        <td>{% if v.draft_id %}<a href="/videos/drafts/{{ v.draft_id }}">{{ v.set_name }}</a>{% else %}{{ v.set_name or 'unknown set' }}{% endif %}</td>
         <td class="muted">{{ v.published_at.strftime('%d %b %Y') }}</td>
         <td>{{ v.views if v.views is not none else '—' }}</td>
         <td>{% if v.delta is not none %}{{ '+' if v.delta >= 0 else '' }}{{ v.delta }}{% else %}—{% endif %}</td>
@@ -38,5 +48,11 @@
     {% endfor %}
     </tbody>
   </table>
+  {% if published_page > 1 %}<a href="?published_page={{ published_page - 1 }}#published">Newer uploads</a>{% endif %}
+  {% if more_published %}<a href="?published_page={{ published_page + 1 }}#published">Older uploads</a>{% endif %}
 </section>
+{% if rehearsals %}
+<section class="card"><details><summary>Completed rehearsals ({{ rehearsals|length }})</summary>
+  <ul class="line-list">{% for d in rehearsals %}<li><a href="/videos/drafts/{{ d.id }}">{{ d.name }}</a><span>Dry run</span></li>{% endfor %}</ul>
+</details></section>{% endif %}
 {% endblock %}

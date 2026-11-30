@@ -6,7 +6,7 @@
   <form method="get" action="/runs" class="search">
     <select name="status" aria-label="Status">
       <option value="">any status</option>
-      {% for s in ['queued','running','waiting_budget','succeeded','failed','uncertain','skipped'] %}
+      {% for s in ['queued','running','waiting_budget','waiting_upload','succeeded','failed','uncertain','skipped'] %}
       <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
       {% endfor %}
     </select>

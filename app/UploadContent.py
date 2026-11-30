@@ -1,34 +1,19 @@
-from dotenv import dotenv_values, find_dotenv, set_key
-import requests
 import os
-import math
-import string
-import secrets
-import hashlib
-import webbrowser
-import urllib.parse
-import threading
-import json
-import time
-import httplib2
-import textwrap
-import pickle
 from datetime import datetime
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from auth.google_auth import GoogleAuth
 
-from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
-from google.oauth2.credentials import Credentials
-from google.auth.transport.requests import Request
-from google.auth.exceptions import RefreshError
 
+from app.upload_metadata import proposed_text, split_artist_song, split_expansion_full_name
+from auth.google_auth import GoogleAuth
 
 class UploadContentYouTube:
     
-    def __init__(self, video_path='', set_expansion='', artist_song='', card_count=15):
+    def __init__(self, video_path='', set_expansion='', artist_song='', card_count=15, *,
+                 title=None, description=None):
 
+        self.title = title
+        self.description = description
         self.video_path = video_path
         self.artist_song = artist_song
         self.set_expansion = set_expansion
@@ -54,65 +39,30 @@ class UploadContentYouTube:
             'tcgcommunity', 'pokemonpack', 'secretrare',
         ]
     
-    def split_artist_song(self, artist_song):
-        
-        splitted_artist = artist_song.split('_', 1)
-        
-        if len(splitted_artist) < 2:
-            return splitted_artist[0], splitted_artist[0].replace('_', ' ')
-        else:
-            return splitted_artist[0], splitted_artist[1].replace('_', ' ')
-    
-    def split_expansion_full_name(self, expansion_full_name):
-        
-        if '-' in expansion_full_name:
-            set_name, expansion_name = tuple(expansion_full_name.split('-'))
-        else:
-            expansion_name = expansion_full_name
-            set_name = None
-            
-        return set_name, expansion_name
-            
-    
+    split_artist_song = staticmethod(split_artist_song)
+    split_expansion_full_name = staticmethod(split_expansion_full_name)
+
     def authenticate_youtube(self):
         
         return build(self.API_SERVICE_NAME, self.API_VERSION, credentials=self.CREDENTIALS)
     
+    def _upload_text(self):
+        if self.title is not None and self.description is not None:
+            return self.title, self.description
+        title, description = proposed_text(self.set_expansion, self.artist_song,
+                                          self.card_count, datetime.now())
+        return (title if self.title is None else self.title,
+                description if self.description is None else self.description)
+
     def video_title(self):
-        """Keep YouTube metadata valid while retaining the expansion and date."""
-        name = ' '.join(''.join(
-            char for char in self.set_expansion
-            if char not in '<>' and (char.isprintable() or char.isspace())
-        ).split()) or 'Pokémon'
-        prefix = f'Top {self.card_count} Most Expensive '
-        suffix = f' Cards ({datetime.now():%B %Y})'
-        budget = 100 - len(prefix) - len(suffix)
-        if len(name) > budget:
-            name = name[:budget - 1].rstrip() + '…'
-        # Hashtags remain in the description rather than consuming title space.
-        return prefix + name + suffix
+        return self._upload_text()[0]
 
     def initialize_upload(self, youtube):
-        
-        artist, song = self.split_artist_song(self.artist_song)
-        set_name , expansion_name = self.split_expansion_full_name(self.set_expansion)
-        
+        title, description = self._upload_text()
         body=dict(
             snippet=dict(
-                title=self.video_title(),
-                description=textwrap.dedent(f"""
-                Which card from {self.set_expansion} is worth the most right now? Here are the Top {self.card_count} Most Expensive Cards ranked by market price! 💎
-
-                Do you own any of these? Let me know in the comments! 👇
-
-                🎵 Music: {song} by {artist}
-
-                ━━━━━━━━━━━━━━━━━━━━━━
-                🔔 Subscribe for weekly Pokemon TCG price updates!
-                ━━━━━━━━━━━━━━━━━━━━━━
-
-                #pokemon #pokemontcg #pokemoncards #{expansion_name.strip().replace(' ', '')} #{set_name.strip().replace(' ', '').replace('&', '') if set_name else 'pokemoncards'} #pokemonshorts #tcgcommunity #pokemoncollector #pokemonpulls #rarepokemon #top10 #cardprices #pokemonmarket
-                """),
+                title=title,
+                description=description,
                 tags=self.tags,
                 categoryId="22"
             ),

@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
+{% from 'partials/components.html' import stepper %}
 {% block title %}Run {{ detail.run.id }}{% endblock %}
 {% block content %}
+<div{% if detail.run.status in ['running','queued','waiting_budget','waiting_upload'] %} hx-get="/runs/{{ detail.run.id }}" hx-trigger="every 4s" hx-select="#run-view" hx-swap="outerHTML"{% endif %} id="run-view">
 <section class="card">
   <h2>Run {{ detail.run.id }} · {{ detail.run.kind }}</h2>
   <p class="muted">
@@ -12,6 +14,9 @@
   {% if detail.run.status == 'waiting_budget' and detail.run.waiting_until %}
     <p>Waiting for the TCG budget. Resumes at {{ detail.run.waiting_until.strftime('%H:%M') }} UTC.</p>
   {% endif %}
+  {% if detail.run.context.draft_id %}<p><a href="/videos/drafts/{{ detail.run.context.draft_id }}">Open draft {{ detail.run.context.draft_id }}</a>
+  {% if detail.run.context.cards and detail.run.status in ['failed','succeeded'] %} · <a href="/videos/inputs/{{ detail.run.id }}">Inspect ranked cards</a>{% endif %}</p>{% endif %}
+  {% if detail.run.status == 'waiting_upload' %}<p>Waiting for uploads to resume or version approval.</p>{% endif %}
   {% if detail.run.error %}<p class="error">{{ detail.run.error }}</p>{% endif %}
   {% for line in guidance %}<p class="muted">{{ line }}</p>{% endfor %}
   {% if video %}
@@ -30,17 +35,7 @@
 
 <section class="card">
   <h2>Stages</h2>
-  <ol class="stages">
-    {% for stage in stages %}
-    <li class="stage stage-{{ stage.status }}">
-      {{ stage.name }}
-      {% if stage.seconds is not none %}<span class="muted">{{ stage.seconds }}s</span>{% endif %}
-      {% if stage.error_class %}<code>{{ stage.error_class }}</code>{% endif %}
-    </li>
-    {% else %}
-    <li class="muted">No stages yet.</li>
-    {% endfor %}
-  </ol>
+  {{ stepper(stages) }}
 </section>
 
 <section class="card">
@@ -48,4 +43,5 @@
   <pre class="log">{% for line in detail.logs %}<span class="log-{{ line.level }}">{{ line.ts.strftime('%H:%M:%S') }} {{ line.level }}{% if line.stage %} [{{ line.stage }}]{% endif %} {{ line.message }}</span>
 {% else %}no log lines{% endfor %}</pre>
 </section>
+</div>
 {% endblock %}

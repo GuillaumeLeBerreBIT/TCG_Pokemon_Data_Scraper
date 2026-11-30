@@ -5,9 +5,12 @@ import requests
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import os
-import shutil
+import tempfile
+import wave
+from pathlib import Path
 import random
 from thefuzz import process
+from proglog import ProgressBarLogger
 from moviepy import ImageClip
 from moviepy.video.fx import CrossFadeIn, CrossFadeOut
 from moviepy.video.compositing import CompositeVideoClip
@@ -20,7 +23,6 @@ import cv2
 import numpy as np
 
 from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaIoBaseDownload
 
 # import torch
@@ -30,9 +32,25 @@ from googleapiclient.http import MediaIoBaseDownload
 # from realesrgan.archs.srvgg_arch import SRVGGNetCompact
 
 
+class _EncodingProgress(ProgressBarLogger):
+    """Report each tenth of the encoded frames to the persistent run log."""
+    def __init__(self, report):
+        super().__init__()
+        self.report = report
+        self.last_tenth = 0
+
+    def bars_callback(self, bar, attr, value, old_value=None):
+        if bar == 'frame_index' and attr == 'index' and self.bars[bar]['total']:
+            tenth = 10 * value // self.bars[bar]['total']
+            if tenth > self.last_tenth:
+                self.report(f'Encoding video · {tenth * 10}%')
+                self.last_tenth = tenth
+
+
 class VideoCreation:
     
-    def __init__(self, expansion, expansion_image_path, cards_dict={}):
+    def __init__(self, expansion, expansion_image_path, cards_dict=None, *,
+                 background_path=None, music_path=None, dry_run=False, progress=None):
         """
         Initialize the video creation process
         """
@@ -42,13 +60,17 @@ class VideoCreation:
             "https://www.googleapis.com/auth/drive"
         ]
         self.TOKEN_PICKLE_FILE = os.path.join(self.BASE_DIR, 'token', 'token.drive.pickle')
-        self.CREDENTIALS = GoogleAuth.get_credentials(self.TOKEN_PICKLE_FILE, self.SCOPES, instance='DRIVE')
+        self.progress = progress
+        self.music_path = music_path
+        self.background_path = background_path
+        self.dry_run = dry_run
 
         self.expansion_images_dir = os.path.join(self.BASE_DIR, 'images')
-        self.temp_folder = os.path.join(self.BASE_DIR, 'temp')
+        self._scratch = tempfile.TemporaryDirectory(prefix='pokemon-short-')
+        self.temp_folder = self._scratch.name
 
         self.expansion = expansion
-        self.cards_dict = cards_dict
+        self.cards_dict = cards_dict or {}
         self.expansion_image_path = expansion_image_path
 
         self.expansion_full_name = expansion if expansion else None
@@ -58,8 +80,8 @@ class VideoCreation:
         }
 
         # Ensure output directories exist
-        os.makedirs(os.path.join(self.BASE_DIR, 'temp', 'images'), exist_ok=True)
-        os.makedirs(os.path.join(self.BASE_DIR, 'temp', 'music'), exist_ok=True)
+        os.makedirs(os.path.join(self.temp_folder, 'images'), exist_ok=True)
+        os.makedirs(os.path.join(self.temp_folder, 'music'), exist_ok=True)
         os.makedirs(os.path.join(self.BASE_DIR, 'video'), exist_ok=True)
 
         #Portrait sizes
@@ -68,9 +90,9 @@ class VideoCreation:
         self.shorts_safe_bottom = self.height - 250
 
         self.background_image = None
-        self.header_image_path = os.path.join(self.BASE_DIR, 'temp', 'images', '{}_EXPANSION_IMAGE.jpg')
-        self.ending_image_path = os.path.join(self.BASE_DIR, 'temp', 'images', '{}_{}_ENDING.jpg')
-        self.hook_image_path = os.path.join(self.BASE_DIR, 'temp', 'images', '{}_HOOK.jpg')
+        self.header_image_path = os.path.join(self.temp_folder, 'images', '{}_EXPANSION_IMAGE.jpg')
+        self.ending_image_path = os.path.join(self.temp_folder, 'images', '{}_{}_ENDING.jpg')
+        self.hook_image_path = os.path.join(self.temp_folder, 'images', '{}_HOOK.jpg')
 
         try:
             # Load a font type specific to Pokemon styled theme
@@ -177,6 +199,8 @@ class VideoCreation:
         Get the background image for all the cards.
         """
         
+        if self.background_path is not None:
+            return self.background_path
         backgrounds_dir = os.path.join(self.BASE_DIR, 'backgrounds')
         images = [f for f in os.listdir(backgrounds_dir) if f.endswith(('.jpg', '.png'))]
 
@@ -728,10 +752,12 @@ class VideoCreation:
                           psa_text, font=self.font_type_psa, fill=(255, 255, 255))
 
             # Save the final image > remove backslashes otherwise incomplete paths. 
-            output_path = os.path.join(self.BASE_DIR, 'temp', 'images', f"{name.replace('/', '-')}_PRICE_CARD.png")
+            output_path = os.path.join(self.temp_folder, 'images', f'card-{i}.png')
             final_img = final_img.convert('RGB')
             final_img.save(output_path, format='PNG')
             processed_images.append(output_path)
+            if self.progress:
+                self.progress(f'Prepared card {i + 1} of {len(cards_dict)} · {name}')
         
         return processed_images
     
@@ -873,9 +899,8 @@ class VideoCreation:
             current_time +=  (card_clip_duration - self.fade_duration)
 
         # Get the songname
-        song_path, audio = self.get_music()
-
-        song_name, _ = os.path.splitext(os.path.basename(song_path))
+        song_path = self.get_music_path()
+        song_name = Path(song_path).stem
 
         # Get the ending Image
         self.create_ending_image(song_name)
@@ -897,41 +922,53 @@ class VideoCreation:
         clips.append(ending_clip.with_start(current_time))
 
         # Create final composite with overlapping clips
-        final_video = CompositeVideoClip(clips)
-
-        final_video = final_video.with_duration(total_duration)
-
-        audio_path = self.get_audio(total_duration, audio, song_name)
-
-        final_video = final_video.with_audio(AudioFileClip(audio_path).subclipped(0, total_duration))
-
-        # Write the final video
         card_count = len(processed_images)
-        output_video = os.path.join(self.BASE_DIR, 'video', f"TOP_{card_count}_EXPENSIVE_CARDS_{set_name.replace(' ', '_')}_{datetime.strftime(datetime.now(), '%m%d%Y%H%M')}.mp4")
-        final_video.write_videofile(output_video, fps=24)
+        set_label = set_name.replace(' ', '_').replace('/', '-').replace('\\', '-')
+        timestamp = datetime.now().strftime('%m%d%Y%H%M%S%f')
+        output_video = os.path.join(self.BASE_DIR, 'video',
+                                    f'TOP_{card_count}_EXPENSIVE_CARDS_{set_label}_{timestamp}.mp4')
+        with AudioFileClip(str(song_path)) as audio, CompositeVideoClip(
+                clips, bg_color=(0, 0, 0)) as composite:
+            soundtrack = audio.with_effects([afx.AudioLoop(duration=total_duration)])
+            final_video = composite.with_duration(total_duration).with_audio(soundtrack)
+            if self.progress:
+                self.progress('Encoding video and soundtrack')
+            final_video.write_videofile(
+                output_video, fps=24, codec='libx264', audio_codec='aac', threads=2,
+                temp_audiofile=os.path.join(self.temp_folder, 'soundtrack.m4a'),
+                logger=_EncodingProgress(self.progress) if self.progress else 'bar',
+                ffmpeg_params=['-pix_fmt', 'yuv420p', '-movflags', '+faststart'])
         return output_video, song_name, card_count
-    
-    def get_music(self):
-        
-        song_path, song = self.retrieve_audio_file()
-                
-        if song_path.endswith('.mp4'):
-            video = VideoFileClip(song_path)
-            os.makedirs(os.path.join(self.BASE_DIR, 'temp', 'music'), exist_ok=True)
-            extracted_audio_path = os.path.join(self.BASE_DIR, 'temp', 'music', f'{song}.mp3')
-            video.audio.write_audiofile(extracted_audio_path)
-            video.close()
-            
-            # Return the path to the extracted audio, not the audio object
-            return extracted_audio_path, AudioFileClip(extracted_audio_path)
-        else:
-            # If it's already an audio file
-            return song_path, AudioFileClip(song_path)
-                
+
+    def get_music_path(self):
+        if self.music_path is not None:
+            return self.music_path
+        if self.dry_run:
+            path = Path(self.temp_folder) / 'Homelab_Preview_Loop.wav'
+            self._write_preview_music(path)
+            return path
+        path, _ = self.retrieve_audio_file()
+        return path
+
+    @staticmethod
+    def _write_preview_music(path):
+        """An original eight-note loop for offline rehearsals."""
+        rate = 22050
+        beat = np.arange(rate // 2) / rate
+        envelope = np.minimum(beat / 0.015, 1) * np.exp(-8 * beat)
+        melody = (60, 64, 67, 71, 69, 67, 64, 62)
+        notes = []
+        for pitch in melody:
+            phase = 2 * np.pi * 440 * 2 ** ((pitch - 69) / 12) * beat
+            notes.append(envelope * (np.sin(phase) + 0.2 * np.sin(phase * 2)))
+        with wave.open(str(path), 'wb') as output:
+            output.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
+            output.writeframes((np.concatenate(notes) * 6000).astype('<i2').tobytes())
+
     def retrieve_audio_file(self):
-        
-        service = build('drive', 'v3', credentials=self.CREDENTIALS)
-        
+        credentials = GoogleAuth.get_credentials(self.TOKEN_PICKLE_FILE, self.SCOPES, instance='DRIVE')
+        service = build('drive', 'v3', credentials=credentials)
+
         results = service.files().list(
             q=f"'{os.getenv('GOOGLE_DRIVE_ID')}' in parents",
             fields='files(id, name, mimeType)'
@@ -941,79 +978,30 @@ class VideoCreation:
         
         if not files:
             raise FileNotFoundError('No files could be found on the Google Drive')
-        try:
-            f = random.choice(files)
-            
-            request = service.files().get_media(fileId= f.get('id'))
-            
-            song = BytesIO()
-            
-            downloader = MediaIoBaseDownload(song, request)
+        track = random.choice(files)
+        path = Path(self.temp_folder) / 'music' / Path(track['name']).name
+        request = service.files().get_media(fileId=track['id'])
+        with path.open('wb') as output:
+            downloader = MediaIoBaseDownload(output, request)
             done = False
-            while done is False:
-                status, done = downloader.next_chunk()
-                
-        except HttpError as e:
-            print(f"An error occurred: {e}")
-            file = None
-            
-        save_path = os.path.join(self.BASE_DIR, 'music', f.get('name', ''))
+            while not done:
+                _, done = downloader.next_chunk()
+        return str(path), path.stem
 
-        try:
-            os.makedirs(os.path.join(self.BASE_DIR, 'music'), exist_ok=True)
-            with open(save_path, 'wb') as out:
-                out.write(song.getvalue())
-        except Exception as e:
-            raise e
-
-        return save_path, os.path.splitext(f.get('name', ''))[0]
-    
-    def get_audio(self, total_duration, audio, song):
-        """
-        Find the audio file to add onto the Composite video clip.
-
-        Args:
-            total_duraiton (_type_): _description_
-        """            
-        # Adjust the audio duration
-        if audio.duration < total_duration:
-            
-            repeats = int(total_duration // audio.duration) + 1
-            audio_segments = repeats * [audio]
-            
-            from moviepy import concatenate_audioclips
-            looped_audio = concatenate_audioclips(audio_segments)
-            adjusted_audio = looped_audio.subclipped(0, total_duration)
-        
-        else:
-            
-            adjusted_audio = audio.subclipped(0, total_duration)
-        
-        # Save the adjusted audio to a temporary file
-        adjusted_audio_path = os.path.join(self.BASE_DIR, 'temp', 'music', f'{song}_ADJUSTED_AUDIO.mp3')
-        adjusted_audio.write_audiofile(adjusted_audio_path)
-        return adjusted_audio_path
-                
-        
     def build_clip(self):
         """
         Create a one minute long clip of pokemon cards.
         """
-        # Background image
-        self.background_image = self.get_background_image()
+        try:
+            self.background_image = self.get_background_image()
+            self.create_header_image(self.expansion_image_path)
+            self.create_hook_image(self.cards_dict)
+            processed_images = self.process_cards(self.cards_dict)
+            output_video, song_name, card_count = self.create_composite_clip(processed_images, self.expansion)
+            return output_video, self.expansion_full_name, song_name, card_count
+        finally:
+            self.clean_temp_folder()
 
-        self.create_header_image(self.expansion_image_path)
-        self.create_hook_image(self.cards_dict)
-
-        # Process cards and get image paths
-        processed_images = self.process_cards(self.cards_dict)
-
-        output_video, song_name, card_count = self.create_composite_clip(processed_images, self.expansion)
-
-        self.clean_temp_folder()
-
-        return output_video, self.expansion_full_name, song_name, card_count
-        
     def __close__(self):
         """
         Close database connection
@@ -1021,25 +1009,10 @@ class VideoCreation:
         self.conn.close()
         
     def clean_temp_folder(self):
-        """
-        Clean the folders out of unwanted metadata.
-        """
-        
-        temp_dir = os.path.join(self.BASE_DIR, 'temp')
-        if os.path.exists(temp_dir):
-            shutil.rmtree(temp_dir)
-            os.makedirs(temp_dir)
+        """Remove only this render's intermediates. Selected assets belong to the operator."""
+        self._scratch.cleanup()
 
-        for folder in ['music', 'images']:
-            folder_path = os.path.join(self.BASE_DIR, folder)
-            if os.path.exists(folder_path):
-                for f in os.listdir(folder_path):
-                    file_path = os.path.join(folder_path, f)
-                    if os.path.isfile(file_path):
-                        os.remove(file_path)
-            
-    
-    
+
 if __name__ == "__main__":
     
     video_creation = VideoCreation('', '', {f'card_{i}': i for i in range(11)})

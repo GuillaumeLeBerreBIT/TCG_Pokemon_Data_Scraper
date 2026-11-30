@@ -29,6 +29,7 @@ class QueueEntry:
 
 @dataclass(frozen=True)
 class QueueRow:
+    id: int
     position: int
     subject_id: int
     name: Optional[str]
@@ -113,10 +114,11 @@ def _raw(conn, subject_id: int) -> Optional[dict]:
     return row['raw'] if row else None
 
 
-def pick_next(conn, clock, rng: random.Random) -> Optional[QueueEntry]:
+def pick_next(conn, clock, rng: random.Random, *, cycle_id=None) -> Optional[QueueEntry]:
     """Hold and return the next queued set of the open cycle. Sets that became ineligible
     since the cycle started are skipped on the way."""
-    cycle_id = ensure_cycle(conn, clock, rng)
+    if cycle_id is None:
+        cycle_id = ensure_cycle(conn, clock, rng)
     if cycle_id is None:
         return None
     today = _today(clock)
@@ -124,7 +126,7 @@ def pick_next(conn, clock, rng: random.Random) -> Optional[QueueEntry]:
         with conn.transaction():
             row = conn.execute(
                 "select id, cycle_id, subject_id, position, state from queue_entries "
-                "where cycle_id = %s and state = 'queued' order by position, id limit 1",
+                "where cycle_id = %s and state = 'queued' order by position, id limit 1 for update",
                 (cycle_id,)).fetchone()
             if row is None:
                 return None
@@ -159,7 +161,7 @@ def move_to_back(conn, entry_id: int) -> None:
         bottom = conn.execute(
             "select coalesce(max(position), 0) as p from queue_entries where cycle_id = %s",
             (cycle,)).fetchone()['p']
-        conn.execute("update queue_entries set state = 'queued', position = %s where id = %s",
+        conn.execute("update queue_entries set state = 'queued', position = %s where id = %s and state='held'",
                      (bottom + 1, entry_id))
 
 
@@ -175,21 +177,23 @@ def mark_published(conn, entry_id: int) -> None:
 
 def release(conn, entry_id: int, to_top: bool) -> None:
     with conn.transaction():
-        conn.execute("update queue_entries set state = 'queued' where id = %s", (entry_id,))
-    if to_top:
-        move_to_top(conn, entry_id)
+        changed = conn.execute("update queue_entries set state = 'queued' where id = %s and state='held'",
+                               (entry_id,)).rowcount
+        if changed and to_top:
+            move_to_top(conn, entry_id)
 
 
-def queue_view(conn, limit: int) -> list:
+def queue_view(conn, limit: int, *, upcoming_only: bool = False) -> list:
     with conn.transaction():
         cycle = _open_cycle(conn)
         if cycle is None:
             return []
         rows = conn.execute(
-            "select q.position, q.subject_id, q.state, e.name, e.logo_url, e.released_at "
+            "select q.id, q.position, q.subject_id, q.state, e.name, e.logo_url, e.released_at "
             "from queue_entries q left join expansions e on e.id = q.subject_id "
-            "where q.cycle_id = %s order by q.position, q.id limit %s",
-            (cycle['id'], limit)).fetchall()
-    return [QueueRow(position=r['position'], subject_id=r['subject_id'], name=r['name'],
+            "where q.cycle_id = %s and (not %s or q.state in ('queued', 'held')) "
+            "order by q.position, q.id limit %s",
+            (cycle['id'], upcoming_only, limit)).fetchall()
+    return [QueueRow(id=r['id'], position=r['position'], subject_id=r['subject_id'], name=r['name'],
                      logo_url=r['logo_url'], released_at=r['released_at'], state=r['state'])
             for r in rows]

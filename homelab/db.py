@@ -21,6 +21,8 @@ def migrate(conn: psycopg.Connection) -> list[str]:
     # the schema, and any failure rolls everything back.
     applied = []
     with conn.transaction():
+        # Web and worker can both start against an empty schema.
+        conn.execute("select pg_advisory_xact_lock(hashtext('tcg-migrations'),hashtext(current_schema()))")
         conn.execute(
             'create table if not exists schema_migrations ('
             ' name text primary key, applied_at timestamptz not null default now())'

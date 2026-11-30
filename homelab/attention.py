@@ -49,7 +49,7 @@ def attention_items(conn, clock, daily_limit: int = DAILY_LIMIT, warn_at: int = 
         unresolved = history_import.live_run_blockers(conn)
         if unresolved:
             items.append(AttentionItem('import', f'{len(unresolved)} history name(s) unmapped',
-                                       'Live runs are blocked until these are resolved.', '/budget'))
+                                       'Live runs are blocked until these are resolved.', '/history'))
 
         used = conn.execute(
             "select count(*) as n from api_calls where provider = 'tcg' and ts > %s",

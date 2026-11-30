@@ -10,10 +10,9 @@ class UploadMetadataTests(unittest.TestCase):
             blocker = patch(target, side_effect=AssertionError('Network forbidden'))
             blocker.start()
             self.addCleanup(blocker.stop)
-        self.uploader = UploadContentYouTube.__new__(UploadContentYouTube)
-        self.uploader.artist_song = 'Artist_Song'
-        self.uploader.card_count = 20
-        self.uploader.set_expansion = 'Play! Pokémon Prize Pack Series Nine'
+        with patch('app.UploadContent.GoogleAuth.get_credentials', return_value=None):
+            self.uploader = UploadContentYouTube(artist_song='Artist_Song', card_count=20,
+                                                set_expansion='Play! Pokémon Prize Pack Series Nine')
         self.uploader.tags = ['pokemon']
         self.uploader.video_path = 'offline-fixture.mp4'
 
@@ -39,6 +38,15 @@ class UploadMetadataTests(unittest.TestCase):
         self.assertTrue(0 < len(title) <= 100)
         for invalid in ('<', '>', '\n'):
             self.assertNotIn(invalid, title)
+
+    @patch('app.UploadContent.MediaFileUpload')
+    def test_submitted_text_is_sent_verbatim_including_an_empty_description(self, media):
+        self.uploader.title = 'Edited title • version 2'
+        self.uploader.description = ''
+        youtube = Mock()
+        self.uploader.initialize_upload(youtube)
+        snippet = youtube.videos.return_value.insert.call_args.kwargs['body']['snippet']
+        self.assertEqual((snippet['title'], snippet['description']), (self.uploader.title, ''))
 
     def test_upload_error_preserves_original_cause(self):
         self.uploader.authenticate_youtube = Mock()
