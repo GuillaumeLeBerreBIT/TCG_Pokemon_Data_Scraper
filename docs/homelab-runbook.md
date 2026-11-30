@@ -1,37 +1,58 @@
 # Homelab runbook: Pokemon TCG Shorts
 
-Scope: the Docker Compose stack in this repo (`web`, `worker`, `postgres`). The GitHub
+Scope: the Docker Compose stack in this repo (`tcg-web`, `worker`, `postgres`). The GitHub
 Actions workflow stays in place until the cutover below.
 
 ## 1. Host setup
 
-- Follow `GuillaumeLeBerreBIT/homelab` `docs/adding-an-app.md` for the host
-  (`tcg.uniroo.dev`) and Tailscale.
-- Access is through Tailscale only. The web container binds to `127.0.0.1:8080`; expose it
-  with `tailscale serve` and nothing else. Postgres publishes no port.
-- Create the data folders: `/srv/pokemon-tcg/{postgres,videos,images,assets}`.
+The shared Caddy receives HTTPS for `tcg.uniroo.dev` and proxies to `tcg-web:8000` on
+the existing Docker network `edge`. The web service also joins the project's default
+network to reach Postgres. The worker and Postgres use only that default network.
+All three services run without host port mappings.
+[Homelab app guide](https://github.com/GuillaumeLeBerreBIT/homelab/blob/main/docs/adding-an-app.md)
+
+Keep the app checkout at `/opt/pokemon-tcg` and its persistent files under
+`/srv/pokemon-tcg`. Check the existing edge and prepare the folders on the server:
+
+```sh
+sudo docker network inspect edge --format '{{range .Containers}}{{println .Name}}{{end}}'
+sudo install -d /srv/pokemon-tcg/{postgres,videos,images,assets/music}
+```
+
+The network should include the homelab Caddy container. If it is missing, complete
+the homelab edge setup before starting this stack.
 
 ## 2. Configuration
 
-- Copy `.env.example` to the path in `HOMELAB_ENV_FILE` (default `/srv/pokemon-tcg/homelab.env`),
-  which is outside the repo. Fill in the values there. Never commit that file.
-- Keep `HOMELAB_DRY_RUN=1` until section 6.
-- Use a separate database for dry runs (`HOMELAB_DB=tcg_dryrun`) so dry-run rows never mix
-  with live data. Switch the name when you go live.
+Create or edit `/srv/pokemon-tcg/homelab.env` on the server, owned by root with mode
+`600`. For the first start, set `POSTGRES_PASSWORD` to a strong URL-safe password,
+`HOMELAB_DB=tcg_dryrun` and `HOMELAB_DRY_RUN=1`. Provider credentials can stay empty.
+Pass the file explicitly to Compose so it also supplies values during YAML interpolation.
+If using a custom location, also set `HOMELAB_ENV_FILE` to that path.
+
+Postgres creates `HOMELAB_DB` when its data folder is first initialized. At cutover,
+create the separate live database before switching the name, or initialize a fresh
+data root for the live stack.
 
 ## 3. First start
 
 ```sh
-docker compose up -d postgres
-docker compose up -d worker web      # the worker applies migrations at startup
-docker compose ps                    # web and worker should be healthy
-curl -s http://127.0.0.1:8080/healthz
+cd /opt/pokemon-tcg
+sudo docker compose --env-file /srv/pokemon-tcg/homelab.env config --quiet
+sudo docker compose --env-file /srv/pokemon-tcg/homelab.env up -d --build --wait
+sudo docker compose --env-file /srv/pokemon-tcg/homelab.env ps
+sudo docker compose -f /opt/homelab/edge/compose.yaml exec -T caddy wget -qO- http://tcg-web:8000/healthz
 ```
 
-Dry-run seeding from recorded fixtures (no network, no TCG calls):
+The health response should report `db` as `ok` and a recent `worker_heartbeat`.
+Once the new route is in the server's edge Caddyfile, validate it and reload the
+running proxy using the homelab procedure. From a Tailscale device check
+`https://tcg.uniroo.dev/healthz` and an existing app such as SaxoDash.
+
+Seed the rehearsal catalog from recorded fixtures:
 
 ```sh
-docker compose run --rm worker python -m homelab.worker --seed-recorded
+sudo docker compose --env-file /srv/pokemon-tcg/homelab.env exec -T worker python -m homelab.worker --seed-recorded
 ```
 
 ## 4. History import (one-off)

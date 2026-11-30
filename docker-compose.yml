@@ -23,7 +23,7 @@ services:
       interval: 10s
       retries: 5
 
-  web:
+  tcg-web:
     build: .
     restart: unless-stopped
     env_file: ${HOMELAB_ENV_FILE:-/srv/pokemon-tcg/homelab.env}
@@ -31,9 +31,10 @@ services:
     # --ws none: the dashboard has no websockets. uvicorn's websocket module does not import
     # with the websockets==10.4 pinned for the existing app.
     command: uvicorn homelab.web.app:create_app --factory --host 0.0.0.0 --port 8000 --ws none
-    # Reached through Tailscale (tailscale serve), never directly from the LAN or internet.
-    ports:
-      - "127.0.0.1:8080:8000"
+    # Caddy uses the service name tcg-web on edge. Postgres is on default.
+    networks:
+      - default
+      - edge
     volumes:
       - ${HOMELAB_DATA_ROOT:-/srv/pokemon-tcg}:/data
     depends_on:
@@ -55,3 +56,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+networks:
+  edge:
+    external: true

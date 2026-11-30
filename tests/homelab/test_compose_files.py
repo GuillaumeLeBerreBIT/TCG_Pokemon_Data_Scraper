@@ -11,7 +11,7 @@ def _compose():
 
 
 def test_three_services_exist():
-    assert set(_compose()['services']) == {'web', 'worker', 'postgres'}
+    assert set(_compose()['services']) == {'tcg-web', 'worker', 'postgres'}
 
 
 def test_dry_run_is_the_default():
@@ -19,14 +19,17 @@ def test_dry_run_is_the_default():
     assert worker['environment']['HOMELAB_DRY_RUN'] == '${HOMELAB_DRY_RUN:-1}'
 
 
-def test_postgres_is_not_published_to_the_network():
-    postgres = _compose()['services']['postgres']
-    assert 'ports' not in postgres
+def test_no_service_publishes_a_host_port():
+    assert all(not service.get('ports') for service in _compose()['services'].values())
 
 
-def test_web_port_is_bound_to_loopback_only():
-    ports = _compose()['services']['web']['ports']
-    assert all(p.startswith('127.0.0.1:') for p in ports)
+def test_only_web_joins_the_shared_caddy_network():
+    compose = _compose()
+    assert compose['networks']['edge']['external'] is True
+    services = compose['services']
+    assert set(services['tcg-web']['networks']) == {'default', 'edge'}
+    for name in ('postgres', 'worker'):
+        assert set(services[name].get('networks', ['default'])) == {'default'}
 
 
 SECRET_MARKERS = ('PASSWORD', 'SECRET', 'TOKEN', 'BEARER', 'KEY')
@@ -49,4 +52,4 @@ def test_github_workflow_is_unchanged_from_main():
 
 def test_web_command_disables_websockets():
     # The websockets==10.4 pin in requirements.txt breaks uvicorn's websocket module at startup.
-    assert '--ws none' in _compose()['services']['web']['command']
+    assert '--ws none' in _compose()['services']['tcg-web']['command']
